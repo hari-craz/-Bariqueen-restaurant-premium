@@ -301,6 +301,7 @@
       $("#ticketCount").textContent = "— " + tt.n + (tt.n === 1 ? " item" : " items");
       $("#ticketTotal").textContent = inr(tt.t);
       $("#ticketOrder").disabled = tt.n === 0;
+      ticket.classList.toggle("is-empty", tt.n === 0);
       var html = ""; order.forEach(function (q, id) { var d = dishById[id]; html += "<li><span>" + (q > 1 ? "<small>" + q + "×</small>" : "") + esc(d.name) + "</span><b>" + inr(q * d.price) + '</b><button class="minus" type="button" data-minus="' + id + '" aria-label="Remove one ' + esc(d.name) + '">−</button></li>'; });
       $("#ticketLines").innerHTML = html || '<li class="ticket-empty">Nothing on the table yet.</li>';
       if (bookingApi) bookingApi.setPreorder(summary());
@@ -314,6 +315,7 @@
       if (bookingApi) bookingApi.setPreorder(s);
       document.getElementById("book").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     });
+    $("[data-ghosts]").innerHTML = ["xlb", "duck", "mango"].map(function (id, k) { return '<span class="ghost g' + k + '">' + Art.dish(id) + "</span>"; }).join("");
     renderList(); renderTicket();
   })();
 

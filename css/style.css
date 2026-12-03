@@ -170,7 +170,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* ==========================================================================
    2. SET YOUR OWN TABLE
    ========================================================================== */
-.set { padding: 110px clamp(20px, 4vw, 60px) 120px; background: #fff; position: relative; }
+.set { padding: 110px clamp(20px, 4vw, 60px) 40px; background: #fff; position: relative; }
 .set-grid { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 360px; gap: clamp(24px, 3vw, 56px); align-items: start; }
 .set-table-wrap { position: sticky; top: 110px; }
 .set-table { position: relative; aspect-ratio: 1; border-radius: 50%; border: clamp(12px, 1.6vw, 24px) solid #6a3a1d; background: #5a2e14; box-shadow: inset 0 0 0 3px #8a522a, inset 0 0 30px rgba(0, 0, 0, .35), 0 40px 70px -20px rgba(60, 20, 5, .45); }
@@ -182,7 +182,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .drop.bump .qty { animation: bump .45s var(--ease); }
 @keyframes drop { 0% { opacity: 0; transform: translateY(-60px) scale(1.25); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes bump { 50% { transform: scale(1.3); } }
-.set-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-stretch: 125%; font-weight: 800; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #8b5d4a; }
+.set-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.set-empty p { position: relative; z-index: 2; display: grid; justify-items: center; gap: 10px; padding: 18px 26px; border-radius: 22px; background: rgba(255, 250, 244, .82); backdrop-filter: blur(3px); font-stretch: 125%; font-weight: 800; font-size: clamp(12px, 1.1vw, 15px); letter-spacing: .16em; line-height: 1.6; text-transform: uppercase; color: var(--crimson-d); box-shadow: 0 10px 30px -12px rgba(90, 30, 10, .35); }
+.set-empty p b { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--crimson); color: #fff; font-size: 26px; letter-spacing: 0; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(181, 18, 60, .12); } }
+.ghost { position: absolute; width: 33%; height: 33%; opacity: .4; filter: saturate(.6); }
+.ghost .dish-svg { width: 100%; height: 100%; }
+.ghost.g0 { left: 33.5%; top: 4%; } .ghost.g1 { left: 12%; top: 62%; } .ghost.g2 { right: 12%; top: 62%; }
 .set-list { display: grid; gap: 22px; }
 .set-list .display { font-size: clamp(56px, 6.6vw, 104px); }
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -234,7 +240,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* ==========================================================================
    3. KITCHEN
    ========================================================================== */
-.kitchen { padding: 40px clamp(16px, 4vw, 90px) 110px; }
+.kitchen { padding: 0 clamp(16px, 4vw, 90px) 110px; }
 .kitchen-media { position: relative; max-width: 1720px; margin: 0 auto; height: clamp(560px, 82vh, 820px); border-radius: 0 0 42px 42px; overflow: hidden; background: #160703; }
 .kitchen-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 4, 2, .78) 0%, rgba(10, 4, 2, .45) 45%, rgba(10, 4, 2, .1) 75%), linear-gradient(0deg, rgba(10, 4, 2, .7), transparent 40%); }
 .kitchen-copy { position: relative; z-index: 2; padding: clamp(90px, 12vh, 130px) clamp(24px, 5vw, 90px) 0; max-width: 1040px; display: grid; gap: 20px; justify-items: start; color: #f0e0d4; font-size: 17px; }
@@ -288,7 +294,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .reel-title { position: absolute; left: clamp(20px, 5vw, 90px); top: 36%; z-index: 1; font-family: var(--f-ui); font-stretch: 125%; font-weight: 900; text-transform: uppercase; color: var(--crimson); line-height: .88; }
 .reel-title .typed { font-size: clamp(30px, 3.4vw, 58px); color: var(--orange); }
 .reel-title .caret { display: inline-block; width: 4px; height: .9em; margin-left: 4px; background: var(--orange); vertical-align: -0.1em; animation: blink 1s steps(1) infinite; font-size: clamp(30px, 3.4vw, 58px); }
-.reel-title .big { font-size: clamp(90px, 13vw, 240px); }
+.reel-title .big { font-size: clamp(90px, 13vw, 240px); color: rgba(181, 18, 60, .13); }
 @keyframes blink { 50% { opacity: 0; } }
 .reel-track { position: absolute; left: 0; top: 34%; bottom: 70px; z-index: 2; display: flex; align-items: center; gap: clamp(26px, 3vw, 54px); padding: 0 12vw 0 clamp(60px, 34vw, 600px); will-change: transform; }
 .cocktail { position: relative; flex: none; width: clamp(250px, 21vw, 370px); aspect-ratio: 37 / 46; transform: rotate(var(--tilt, 0deg)) translateY(var(--dy, 0)); transition: transform .3s ease-out; }
@@ -596,7 +602,8 @@ legend { padding: 0; margin-bottom: 10px; font-stretch: 125%; font-weight: 800; 
   .hero-nav { gap: 10px; }
   .hero-buy { gap: 14px; }
   .hero-buy .btn { padding: 13px 20px; }
-  .hero .eyebrow { display: none; }
+  .hero .eyebrow { font-size: 9.5px; letter-spacing: .18em; gap: 8px; line-height: 1.5; }
+  .hero .eyebrow .zh, .hero .eyebrow .rule { display: none; }
   .hero-title { font-size: clamp(50px, 14.5vw, 80px); min-height: 1.8em; }
   .hero-desc { font-size: 15px; min-height: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .hero-price { font-size: 36px; }
@@ -615,6 +622,7 @@ legend { padding: 0; margin-bottom: 10px; font-stretch: 125%; font-weight: 800; 
   .ticket-head { padding: 14px 20px; } .ticket-head h3 { font-size: 30px; }
   .ticket-foot { padding: 14px 20px 18px; } .ticket-foot p { margin-bottom: 10px; } .ticket-foot p b { font-size: 34px; }
   .ticket:not(.expanded) .ticket-lines { display: none; }
+  .ticket.is-empty { display: none; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
   .tab { flex: none; }
   .dish-row { grid-template-columns: 70px minmax(0, 1fr) auto; gap: 12px; }
