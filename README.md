@@ -1,6 +1,6 @@
-# Bariqueen — Chinese Kitchen & Cocktail Bar website (making of)
+# Barbequeen — Chinese Kitchen & Cocktail Bar website (making of)
 
-A one-page restaurant website for **Bariqueen**: a rotating dinner table you can spin, a menu book whose pages turn as you scroll, a cocktail reel, a build-your-own-table pre-order and a one-screen booking form.
+A one-page restaurant website for **Barbequeen**: a rotating dinner table you can spin, a menu book whose pages turn as you scroll, a cocktail reel, a build-your-own-table pre-order and a one-screen booking form.
 
 This repo shows **how it was made**: screenshots of every section, the prompts used to design and build each part, the process, and pseudocode for the interactive pieces. The source code itself is private.
 
@@ -15,6 +15,16 @@ This repo shows **how it was made**: screenshots of every section, the prompts u
 - [PROMPTS.md](PROMPTS.md): the realistic prompt for every section, plus the image prompts
 - [HOW-WE-MADE.md](HOW-WE-MADE.md): the process, decisions and performance work
 - [PSEUDOCODE.md](PSEUDOCODE.md): how the interactive parts work, in plain pseudocode
+
+## Restaurant details
+
+| | |
+|---|---|
+| **Name** | Barbequeen Restaurant |
+| **Address** | 5/1C1, KPN Party Hall, Salem Main Rd, Thiruvalluvar Nagar, Krishnagiri, Devasamudiram, Tamil Nadu 635002 |
+| **Phone** | 093608 66880 (also on WhatsApp) |
+| **Website** | barbequeen.com |
+| **Hours** | Open daily, closes 11 PM |
 
 ---
 
@@ -32,7 +42,7 @@ Tap dishes to place them on the table. A live "Your table" ticket adds up the to
 A full-width kitchen video with the brand line, then combo cards (party box, roast duck feast, wok & spritz for two, sunset table for six).
 ![Kitchen](screenshots/03-kitchen.png)
 
-### 4. Dining at Bariqueen
+### 4. Dining at Barbequeen
 Expanding photo strips. Hover on a laptop, tap on a phone (on phones, scrolling also opens them one after another).
 ![Dining strips](screenshots/04-dining-strips.png)
 
