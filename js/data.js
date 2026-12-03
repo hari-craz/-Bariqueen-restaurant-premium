@@ -1,21 +1,22 @@
 /* ==========================================================================
    Barbequeen — all editable content lives here.
-   Change a price, a dish, a night or the hours here; every section reads it.
+   Change a dish, a photo, a price or the hours here; every section reads it.
 
-   Images: any dish / photo entry can take an `img` (large) and `imgSmall`
-   (first paint) path, e.g. img: "assets/dish-xlb.webp". When no image is
-   given, the site draws a matching illustration instead.
-   Videos: put file paths in DATA.media.videos (full + phone versions).
+   Photos: `img` is the large photo, `imgSmall` loads first. Paths are
+   relative to the site root (assets/dishes/…).
+   Prices: leave `price` out (or null) to hide it. Add a number to show it,
+   and the pre-order ticket will start adding totals.
    ========================================================================== */
 window.DATA = {
   info: {
     name: "Barbequeen",
-    tagline: "Chinese Kitchen & Cocktail Bar",
+    tagline: "Indian Grill, BBQ, Biryani & Mandi",
+    city: "Salem",
     address: "5/1C1, KPN Party Hall, Salem Main Rd, Thiruvalluvar Nagar, Krishnagiri, Devasamudiram, Tamil Nadu 635002",
     phone: "093608 66880",
     phoneIntl: "919360866880",
     website: "barbequeen.com",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Barbequeen+Restaurant+Salem+Main+Rd+Krishnagiri"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Barbequeen+Restaurant+Salem+Main+Rd"
   },
 
   /* 0 = Sunday … 6 = Saturday. closed: true greys the day out in booking. */
@@ -31,160 +32,178 @@ window.DATA = {
   lastSeating: 60, /* minutes before closing */
 
   ticker: [
-    "Sunset tables open from 5:45 PM",
-    "Private cabanas for celebrations",
-    "Tea pairing menu now pouring",
-    "Live wok station every evening",
-    "Dim sum brunch · Saturday & Sunday"
+    "Mandi varieties now launching",
+    "Family bucket briyani for 4–5",
+    "Party halls for birthdays & events",
+    "Outdoor catering for every occasion",
+    "Dine-in · takeaway · delivery"
   ],
 
   media: {
-    /* e.g. kitchen: { full: "assets/kitchen-1080.mp4", phone: "assets/kitchen-540.mp4", poster: "assets/kitchen.webp" } */
-    videos: { kitchen: null, fire: null, steam: null }
+    /* e.g. kitchen: { full: "assets/kitchen-1080.mp4", phone: "assets/kitchen-540.mp4", poster: "assets/dishes/bbqfeast.jpg" } */
+    videos: { kitchen: null, fire: null, steam: null },
+    photos: {
+      kitchen: "assets/dishes/bbqfeast.jpg",
+      fire: "assets/dishes/bbqfeast.jpg",
+      steam: "assets/dishes/biryani.jpg",
+      restaurant: "assets/dishes/restaurant.jpg"
+    }
   },
 
   /* Set-your-own-table tabs */
   tabs: [
-    { id: "start", label: "To start" },
-    { id: "wok", label: "From the wok" },
-    { id: "roast", label: "From the roast" },
-    { id: "noodles", label: "Noodles & rice" },
-    { id: "sweet", label: "Something sweet" }
+    { id: "grill", label: "Grill & BBQ" },
+    { id: "biryani", label: "Biryani & Mandi" },
+    { id: "curry", label: "Curries & more" },
+    { id: "chinese", label: "Chinese" }
   ],
 
-  /* All dishes. `signature: n` puts it on the hero table (order 1–8).
-     `chapter` places it in the menu book. */
+  /* Dishes with photos. `signature: n` puts it on the hero table (1–8).
+     `ingredients` are the loose garnishes that fly out when it's opened. */
   dishes: [
-    { id: "xlb", name: "Truffle Xiao Long Bao", zh: "小笼包", cat: "start", chapter: "dimsum", price: 595, veg: false, signature: 1,
-      desc: "Six soup dumplings, eighteen pleats each, a shaving of black truffle.", note: "Pork, black truffle, ginger vinegar",
-      ingredients: ["ginger", "spring", "truffle", "garlic"] },
-    { id: "wontons", name: "Red Oil Wontons", zh: "红油抄手", cat: "start", chapter: "dimsum", price: 475, veg: false, signature: 2,
-      desc: "Silky pork wontons in Sichuan chilli oil and black vinegar, crushed peanuts.", note: "Pork & chive, Sichuan chilli oil",
-      ingredients: ["chilli", "peppercorn", "garlic", "spring"] },
-    { id: "kungpao", name: "Kung Pao Prawns", zh: "宫保虾", cat: "wok", chapter: "wok", price: 895, veg: false, signature: 3,
-      desc: "Tiger prawns tossed at full flame with dried chillies, cashews and numbing Sichuan pepper.", note: "Tiger prawns, cashew, dried chilli",
-      ingredients: ["chilli", "cashew", "peppercorn", "spring"] },
-    { id: "greens", name: "Fire-tossed Pak Choi", zh: "清炒小白菜", cat: "wok", chapter: "wok", price: 395, veg: true, signature: 4,
-      desc: "Baby pak choi with wok-charred edges, golden fried garlic and a few dried chillies.", note: "Charred edges, golden garlic",
-      ingredients: ["garlic", "chilli", "bokchoy", "ginger"] },
-    { id: "duck", name: "Cantonese Roast Duck", zh: "烧鸭", cat: "roast", chapter: "roast", price: 1295, veg: false, signature: 5,
-      desc: "Mahogany lacquered skin, fanned and carved at the pass, with plum sauce and cucumber.", note: "Half duck, plum sauce, pancakes",
-      ingredients: ["anise", "spring", "ginger", "lime"] },
-    { id: "dandan", name: "Dan Dan Noodles", zh: "担担面", cat: "noodles", chapter: "noodles", price: 545, veg: false, signature: 6,
-      desc: "Chilli-sesame sauce, crispy minced chicken, peanuts and bok choy. Mix it at the table.", note: "Chilli-sesame, crispy chicken",
-      ingredients: ["chilli", "peppercorn", "bokchoy", "cashew"] },
-    { id: "friedrice", name: "Prawn Wok Fried Rice", zh: "虾仁炒饭", cat: "noodles", chapter: "noodles", price: 595, veg: false, signature: 7,
-      desc: "Smoky jasmine rice, egg and pink prawns, with a spoon of house XO sauce on top.", note: "Wok hei, house XO sauce",
-      ingredients: ["spring", "chilli", "garlic", "lime"] },
-    { id: "mango", name: "Mango Pomelo Sago", zh: "杨枝甘露", cat: "sweet", chapter: "noodles", price: 395, veg: true, signature: 8,
-      desc: "Bright mango cream, sago pearls, mango cubes and pomelo. Cold, sweet, gone fast.", note: "Mango cream, sago, pomelo",
-      ingredients: ["mango", "mint", "lime", "lychee"] },
+    { id: "grillchicken", name: "Double Marinated Grill Chicken", cat: "grill", veg: false, signature: 1,
+      img: "assets/dishes/grillchicken.jpg", imgSmall: "assets/dishes/grillchicken-s.jpg",
+      desc: "Marinated twice in our secret spice blend, then grilled over live charcoal. Juicy, smoky, a must-try.",
+      ingredients: ["chilli", "lime", "mint", "garlic"] },
+    { id: "bbqfeast", name: "BBQ Platter", cat: "grill", veg: false, signature: 2,
+      img: "assets/dishes/bbqfeast.jpg", imgSmall: "assets/dishes/bbqfeast-s.jpg",
+      desc: "Smoky wings, drumsticks and grill chicken skewers on the brass grill, with assorted sauces.",
+      ingredients: ["chilli", "garlic", "lime", "peppercorn"] },
+    { id: "biryani", name: "Chicken Dum Briyani", cat: "biryani", veg: false, signature: 3,
+      img: "assets/dishes/biryani.jpg", imgSmall: "assets/dishes/biryani-s.jpg",
+      desc: "Aromatic basmati and tender chicken, sealed and slow-cooked dum style. Served with raitha and egg.",
+      ingredients: ["anise", "mint", "chilli", "ginger"] },
+    { id: "mandi", name: "Chicken Mandi", cat: "biryani", veg: false, signature: 4,
+      img: "assets/dishes/slide-mandi.jpg", imgSmall: "assets/dishes/mandi-s.jpg",
+      desc: "Arabian mandi rice, saffron-spiced, under a whole roasted chicken. Now launching at Barbequeen.",
+      ingredients: ["anise", "lime", "chilli", "garlic"] },
+    { id: "bucket", name: "Family Bucket Briyani", cat: "biryani", veg: false, signature: 5,
+      img: "assets/dishes/bucket.jpg", imgSmall: "assets/dishes/bucket-s.jpg",
+      desc: "A feast for 4–5: a full bucket of briyani with eggs, raitha and gravy on the side.",
+      ingredients: ["anise", "mint", "ginger", "chilli"] },
+    { id: "muttonchukka", name: "Mutton Chukka", cat: "curry", veg: false, signature: 6,
+      img: "assets/dishes/muttonchukka.jpg", imgSmall: "assets/dishes/muttonchukka-s.jpg",
+      desc: "Tender mutton tossed dry with pepper, curry leaves and roasted spices.",
+      ingredients: ["peppercorn", "chilli", "garlic", "ginger"] },
+    { id: "fish", name: "Whole Grilled Fish", cat: "grill", veg: false, signature: 7,
+      img: "assets/dishes/fish.jpg", imgSmall: "assets/dishes/fish-s.jpg",
+      desc: "A whole fish scored, spiced and grilled until the edges crisp. Lemon and onions on the side.",
+      ingredients: ["lime", "chilli", "garlic", "mint"] },
+    { id: "chicken65", name: "Chicken 65", cat: "chinese", veg: false, signature: 8,
+      img: "assets/dishes/chicken65.jpg", imgSmall: "assets/dishes/chicken65-s.jpg",
+      desc: "Crisp, fiery chicken bites fried golden. The starter every table orders twice.",
+      ingredients: ["chilli", "garlic", "ginger", "lime"] },
 
-    { id: "springrolls", name: "Crispy Spring Rolls", zh: "春卷", cat: "start", chapter: "dimsum", price: 345, veg: true,
-      desc: "Golden rolls of cabbage, carrot and glass noodles with sweet chilli dip.", note: "Cabbage, glass noodle, sweet chilli" },
-    { id: "hargow", name: "Crystal Prawn Har Gow", zh: "虾饺", cat: "start", chapter: "dimsum", price: 545, veg: false,
-      desc: "Translucent crystal-skin dumplings filled with whole prawn and bamboo shoot.", note: "Wheat-starch skin, bamboo shoot" },
-    { id: "potstickers", name: "Golden Pot Stickers", zh: "锅贴", cat: "start", chapter: "dimsum", price: 445, veg: false,
-      desc: "Pan-crisped chicken dumplings on a lacy golden base, sesame soy dip.", note: "Pan-crisped, lacy base, sesame soy" },
-    { id: "jade", name: "Jade Spinach Dumplings", zh: "翡翠饺", cat: "start", chapter: "dimsum", price: 425, veg: true,
-      desc: "Spinach wrappers around water chestnut, shiitake and glass noodle.", note: "Water chestnut, shiitake, glass noodle" },
-    { id: "mapo", name: "Mapo Tofu", zh: "麻婆豆腐", cat: "wok", chapter: "wok", price: 495, veg: true,
-      desc: "Silken tofu in a fiery bean sauce with shiitake mince and Sichuan pepper.", note: "Silken tofu, doubanjiang, shiitake" },
-    { id: "laziji", name: "Chongqing Chilli Chicken", zh: "辣子鸡", cat: "wok", chapter: "wok", price: 645, veg: false,
-      desc: "Crisp chicken bites buried in a heap of dried chillies. Dig for treasure.", note: "Crisp chicken, heap of dried chilli" },
-    { id: "charsiu", name: "Honey Char Siu", zh: "叉烧", cat: "roast", chapter: "roast", price: 795, veg: false,
-      desc: "Pork shoulder lacquered in honey and five spice, charred at the edges.", note: "Honey glaze, five spice" },
-    { id: "roastchicken", name: "Soy Roast Chicken", zh: "豉油鸡", cat: "roast", chapter: "roast", price: 695, veg: false,
-      desc: "Half chicken poached in master stock, then roasted until the skin crackles.", note: "Master stock, ginger scallion oil" },
-    { id: "biang", name: "Hand-pulled Biang Biang", zh: "油泼面", cat: "noodles", chapter: "noodles", price: 495, veg: true,
-      desc: "Wide belt noodles pulled to order, splashed with smoking chilli oil.", note: "Pulled to order, hot oil splash" },
-    { id: "rice", name: "Garlic Jasmine Rice", zh: "蒜香饭", cat: "noodles", chapter: "noodles", price: 245, veg: true,
-      desc: "Jasmine rice tossed with golden garlic and spring onion.", note: "Golden garlic, spring onion" },
-    { id: "tangyuan", name: "Black Sesame Tang Yuan", zh: "汤圆", cat: "sweet", chapter: "noodles", price: 345, veg: true,
-      desc: "Soft glutinous rice balls with molten black sesame, in warm ginger syrup.", note: "Molten sesame, ginger syrup" },
-    { id: "pudding", name: "Lychee Rose Pudding", zh: "荔枝布丁", cat: "sweet", chapter: "noodles", price: 325, veg: true,
-      desc: "Wobbly rose milk pudding with fresh lychee and a little mint.", note: "Rose milk, fresh lychee" }
+    { id: "tandoori", name: "Tandoori Chicken", cat: "grill", veg: false,
+      img: "assets/dishes/tandoori.webp",
+      desc: "Half or full, marinated in yoghurt and spices and roasted in the clay oven." },
+    { id: "bbqbox", name: "BBQ Platter Combo", cat: "grill", veg: false,
+      img: "assets/dishes/bbqbox.jpg",
+      desc: "Kebabs, tikka and grilled chicken in one platter, with three dips." },
+    { id: "shawarma", name: "Arabian Shawarma Platter", cat: "grill", veg: false,
+      img: "assets/dishes/shawarma.jpg", imgSmall: "assets/dishes/shawarma-s.jpg",
+      desc: "Shawarma rolls with pickled chillies, fresh salad and garlic sauce dip." },
+    { id: "muttonbiryani", name: "Special Mutton Briyani", cat: "biryani", veg: false,
+      img: "assets/dishes/muttonbiryani.jpg", imgSmall: "assets/dishes/muttonbiryani-s.jpg",
+      desc: "Mutton and basmati layered with traditional spices, with raitha, egg and gravy." },
+    { id: "chickencurry", name: "Kadai Chicken", cat: "curry", veg: false,
+      img: "assets/dishes/chickencurry.jpg", imgSmall: "assets/dishes/chickencurry-s.jpg",
+      desc: "Chicken in a rich, spicy kadai gravy. Best with butter naan." },
+    { id: "kadaichicken", name: "Butter Chicken Boneless", cat: "curry", veg: false,
+      img: "assets/dishes/kadaichicken.jpg", imgSmall: "assets/dishes/kadaichicken-s.jpg",
+      desc: "Boneless chicken in a creamy, mildly spiced tomato and butter gravy." },
+    { id: "eggpodimas", name: "Egg Podimas Gravy", cat: "curry", veg: false,
+      img: "assets/dishes/eggpodimas.jpg", imgSmall: "assets/dishes/eggpodimas-s.jpg",
+      desc: "Scrambled egg cooked down in a spiced onion-tomato gravy." },
+    { id: "omelette", name: "Special Masala Omelette", cat: "curry", veg: false,
+      img: "assets/dishes/omelette.jpg", imgSmall: "assets/dishes/omelette-s.jpg",
+      desc: "A big, fluffy omelette loaded with onion, chilli, tomato and herbs." },
+    { id: "chillichicken", name: "Chilli Chicken Dry", cat: "chinese", veg: false,
+      img: "assets/dishes/chillichicken.jpg", imgSmall: "assets/dishes/chillichicken-s.jpg",
+      desc: "Indo-Chinese chicken tossed with onion, capsicum and green chilli." },
+    { id: "honeychicken", name: "Crispy Honey Chicken", cat: "chinese", veg: false,
+      img: "assets/dishes/honeychicken.jpg", imgSmall: "assets/dishes/honeychicken-s.jpg",
+      desc: "Crisp chicken glazed sticky-sweet with honey, chilli and sesame." },
+    { id: "friedrice", name: "Veg Fried Rice", cat: "chinese", veg: true,
+      img: "assets/dishes/friedrice.jpg", imgSmall: "assets/dishes/friedrice-s.jpg",
+      desc: "Wok-tossed rice with carrot, beans, peas and spring onion. Schezwan dip on the side." }
   ],
 
+  /* Kitchen section cards */
   combos: [
-    { tag: "Chef's pick", cat: "Steamer", name: "Dim Sum Party Box", sub: "4 baskets · 2 teas · for 2", rating: 4.9, reviews: "3.8K", old: 2180, price: 1690, art: "xlb", scene: "steam" },
-    { tag: "Signature", cat: "Roast", name: "Roast Duck Feast", sub: "Half duck · fried rice · 2 cocktails", rating: 4.9, reviews: "2.1K", old: 3450, price: 2750, art: "duck", scene: "warm" },
-    { tag: "Date night", cat: "Wok", name: "Wok & Spritz for Two", sub: "2 wok mains · noodles · 2 spritz", rating: 4.8, reviews: "1.6K", old: 2690, price: 2190, art: "kungpao", scene: "fire" },
-    { tag: "Group", cat: "Sharing", name: "Sunset Table for Six", sub: "Hotpot · 6 mains · pitcher", rating: 5.0, reviews: "940", old: 8900, price: 6990, art: "dandan", scene: "sunset" }
+    { tag: "Family favourite", cat: "Serves 4–5", name: "Family Bucket Briyani", sub: "Briyani bucket · eggs · raitha · gravy", img: "assets/dishes/bucket-s.jpg" },
+    { tag: "From the grill", cat: "Sharing", name: "BBQ Platter Combo", sub: "Wings · drumsticks · skewers · sauces", img: "assets/dishes/bbqfeast-s.jpg" },
+    { tag: "New", cat: "Arabian", name: "Mandi Platter", sub: "Chicken or mutton · mandi rice", img: "assets/dishes/slide-mandi.jpg" },
+    { tag: "Seafood", cat: "Grill", name: "Whole Grilled Fish", sub: "Spiced, charred, served with lemon", img: "assets/dishes/fish-s.jpg" }
   ],
 
   strips: [
-    { name: "Roast Duck", art: "duck", scene: "warm" },
-    { name: "Dim Sum", art: "xlb", scene: "steam" },
-    { name: "Wok Station", art: "fire", scene: "fire" },
-    { name: "Hand-pulled", art: "biang", scene: "warm" },
-    { name: "Oolong Service", art: "tea", scene: "teal" },
-    { name: "Sichuan Pantry", art: "laziji", scene: "fire" },
-    { name: "Dumpling Bar", art: "hargow", scene: "steam" },
-    { name: "The Bar", art: "cocktail:martini:#f0a020", scene: "bar" },
-    { name: "Long Tables", art: "tables", scene: "warm" }
+    { name: "Charcoal Grill", img: "assets/dishes/bbqfeast.jpg" },
+    { name: "Dum Briyani", img: "assets/dishes/biryani.jpg" },
+    { name: "Mandi", img: "assets/dishes/slide-mandi.jpg" },
+    { name: "Tandoor", img: "assets/dishes/tandoori.webp" },
+    { name: "Seafood", img: "assets/dishes/slide-fish.jpg" },
+    { name: "Indo-Chinese", img: "assets/dishes/honeychicken.jpg" },
+    { name: "Family Buckets", img: "assets/dishes/slide-bucket.jpg" },
+    { name: "Curries", img: "assets/dishes/chickencurry.jpg" },
+    { name: "Our Restaurant", img: "assets/dishes/restaurant.jpg" }
   ],
 
-  cocktails: [
-    { name: "Neon Sour", glass: "wine", color: "#e8452c", bg: "#4a0a1a", note: "Gin, blood orange, egg-white foam", price: 595 },
-    { name: "Jasmine Negroni", glass: "rocks", color: "#c2410c", bg: "#3b1408", note: "Jasmine-infused gin, Campari, vermouth", price: 645 },
-    { name: "Oolong Fashioned", glass: "rocks", color: "#b45309", bg: "#2a160a", note: "Bourbon, roasted oolong, orange", price: 695 },
-    { name: "Yuzu Sunset", glass: "coupe", color: "#f59e0b", bg: "#4a1d0a", note: "Tequila, yuzu, chilli salt rim", price: 625 },
-    { name: "Lychee Spritz", glass: "wine", color: "#f9a8d4", bg: "#3a0f2a", note: "Lychee, prosecco, rose water", price: 575 },
-    { name: "Sichuan Rita", glass: "coupe", color: "#dc2626", bg: "#450a0a", note: "Blood orange, chilli salt rim, fire", price: 645 },
-    { name: "Plum Highball", glass: "highball", color: "#9d174d", bg: "#2b0a1f", note: "Japanese whisky, umeshu, soda", price: 615 },
-    { name: "Pandan Martini", glass: "martini", color: "#a3d977", bg: "#0f2a1a", note: "Vodka, pandan, coconut, lime", price: 655 }
+  /* Signature reel (scroll-driven cards) */
+  reel: [
+    { name: "Grill Chicken", note: "Double marinated, live charcoal", img: "assets/dishes/grillchicken-s.jpg" },
+    { name: "Dum Briyani", note: "Basmati, slow-sealed, aromatic", img: "assets/dishes/biryani-s.jpg" },
+    { name: "Chicken Mandi", note: "Arabian rice, saffron spice", img: "assets/dishes/slide-mandi.jpg" },
+    { name: "BBQ Platter", note: "Wings, drumsticks, skewers", img: "assets/dishes/bbqfeast-s.jpg" },
+    { name: "Mutton Chukka", note: "Pepper-dry, curry leaves", img: "assets/dishes/muttonchukka-s.jpg" },
+    { name: "Grilled Fish", note: "Whole fish, charred edges", img: "assets/dishes/fish-s.jpg" },
+    { name: "Chicken 65", note: "Crisp, fiery, golden", img: "assets/dishes/chicken65-s.jpg" },
+    { name: "Honey Chicken", note: "Sticky, sweet, a little heat", img: "assets/dishes/honeychicken-s.jpg" }
   ],
 
   offers: [
-    { kicker: "Hand-folded", title: "Dim Sum", title2: "Brunch Feast", when: "Saturday & Sunday", badge: ["Up to", "30%", "off"], side: "24/7", sideNote: "Home delivery", cta: "Order now", art: "xlb" },
-    { kicker: "Golden hour", title: "Happy", title2: "Hour 1+1", when: "Daily · 5 to 8 PM", badge: ["Every", "1+1", "cocktail"], side: "5–8", sideNote: "At the bar", cta: "Book the bar", art: "cocktail:coupe:#f59e0b" },
-    { kicker: "Slow sundays", title: "Tea", title2: "Pairing Menu", when: "Six courses · six teas", badge: ["Only", "₹2,450", "per guest"], side: "6", sideNote: "Courses", cta: "Reserve", art: "tea" }
+    { kicker: "Now launching", title: "Mandi", title2: "Varieties", when: "Chicken · mutton · Arabian rice", badge: ["Brand", "New", "launch"], side: "25+", sideNote: "Years of grill", cta: "Call to order", img: "assets/dishes/slide-mandi.jpg" },
+    { kicker: "Feeds the family", title: "Family", title2: "Bucket Briyani", when: "Eggs & raitha included", badge: ["For", "4–5", "guests"], side: "Dine-in", sideNote: "or takeaway", cta: "Call to order", img: "assets/dishes/bucket.jpg" },
+    { kicker: "Parties & events", title: "Party", title2: "Halls & Catering", when: "Birthdays · get-togethers · functions", badge: ["Over", "650", "events"], side: "650+", sideNote: "Outdoor catering", cta: "Call to book", img: "assets/dishes/bbqfeast.jpg" }
   ],
 
   book: {
-    welcome: "Wok hei is the smoky breath a seasoned wok gives food only at full fire. Everything on these pages is cooked for it: fast, hot, and to order.",
+    welcome: "An expert in grill, barbeque, tandoori, Indian and Chinese cooking, Barbequeen is the place for family and friends who want honest food and a warm welcome.",
     chapters: [
-      { id: "dimsum", name: "Dim Sum", zh: "点心", seal: "点", tagline: "Folded by hand every morning, steamed to order", art: "xlb", scene: "steam" },
-      { id: "wok", name: "From the Wok", zh: "镬炒", seal: "镬", tagline: "Full flame, thirty seconds, no second chances", art: "kungpao", scene: "fire" },
-      { id: "roast", name: "Roast", zh: "烧味", seal: "烧", tagline: "Hung, glazed and roasted the Cantonese way", art: "duck", scene: "warm" },
-      { id: "noodles", name: "Noodles & Rice", zh: "面饭", seal: "面", tagline: "Pulled, tossed and finished with something sweet", art: "dandan", scene: "warm" },
-      { id: "bar", name: "Bar & Tea", zh: "茶酒", seal: "酒", tagline: "Cocktails with a Chinese pantry, teas poured gongfu-style", art: "cocktail:coupe:#f59e0b", scene: "bar" },
-      { id: "tasting", name: "Tasting", zh: "品尝", seal: "品", tagline: "Seven courses chosen by the kitchen · ₹2,950 per guest", art: "duck", scene: "warm" }
-    ],
-    teas: [
-      { name: "Da Hong Pao", zh: "大红袍", note: "Roasted rock oolong, gongfu pour", price: 345, veg: true },
-      { name: "Silver Needle", zh: "白毫银针", note: "Delicate white tea buds", price: 395, veg: true }
-    ],
-    tasting: [
-      { name: "Truffle Xiao Long Bao", note: "To open", veg: false },
-      { name: "Crystal Prawn Har Gow", note: "Steam", veg: false },
-      { name: "Red Oil Wontons", note: "Heat", veg: false },
-      { name: "Kung Pao Prawns", note: "Fire", veg: false },
-      { name: "Cantonese Roast Duck", note: "Roast", veg: false },
-      { name: "Dan Dan Noodles", note: "Pull", veg: false },
-      { name: "Mango Pomelo Sago", note: "Sweet", veg: true }
+      { id: "grill", name: "Grill & BBQ", seal: "G", tagline: "Slow-cooked over live charcoal and in the clay oven", img: "assets/dishes/bbqfeast.jpg",
+        items: [["Double Marinated Grill Chicken", "Signature spice rub, charcoal grilled"], ["Tandoori Chicken (Half / Full)", "Clay oven roasted"], ["Tangdi Kabab", "Drumsticks, yoghurt marinade"], ["Reshmi Kabab", "Creamy, mild, melt-in-the-mouth"], ["BBQ Platter Combo", "Wings, drumsticks, skewers, sauces"], ["Al Faham Chicken", "Arabian-spiced grill"], ["Shawarma Platter", "With garlic sauce dip"]] },
+      { id: "biryani", name: "Biryani & Mandi", seal: "B", tagline: "Basmati, traditional spices and a long, slow dum", img: "assets/dishes/biryani.jpg",
+        items: [["Chicken Dum Briyani", "With raitha and egg"], ["Special Mutton Briyani", "Tender mutton, aromatic rice"], ["Family Bucket Briyani", "For 4–5, eggs & raitha included"], ["Chicken Mandi", "Saffron-spiced Arabian rice"], ["Mutton Mandi Platter", "For sharing"], ["Special Arabian Mandi Rice", "Fragrant, mildly spiced"]] },
+      { id: "curry", name: "Curries & Gravy", seal: "C", tagline: "Rich gravies for naan, parotta and rice", img: "assets/dishes/chickencurry.jpg",
+        items: [["Butter Chicken Boneless", "Creamy tomato-butter gravy"], ["Chicken Tikka Masala", "Smoky tikka in masala"], ["Kadai Chicken", "Capsicum, onion, kadai spice"], ["Mutton Chukka", "Pepper-dry, curry leaves"], ["Mutton Rogan Josh", "Kashmiri chilli gravy"], ["Pepper Mutton Gravy", "Black pepper heat"], ["Prawn Masala Gravy", "Coastal-style"]] },
+      { id: "chinese", name: "Chinese", seal: "W", tagline: "Indo-Chinese favourites from a hot wok", img: "assets/dishes/honeychicken.jpg",
+        items: [["Chicken 65", "Crisp and fiery"], ["Chilli Chicken Dry", "Onion, capsicum, green chilli"], ["Chicken Manchurian", "Dry or gravy"], ["Crispy Honey Chicken", "Sticky, sweet, a little heat"], ["Schezwan Chicken", "Bold and spicy"], ["Chicken Fried Rice", "Wok-tossed"], ["Mixed Hakka Noodles", "Chicken, egg and veg"]] },
+      { id: "south", name: "South Indian", seal: "S", tagline: "Kothu, dosa and egg dishes, served piping hot", img: "assets/dishes/eggpodimas.jpg",
+        items: [["Chicken Kothu Parotta", "With salna"], ["Egg Kothu Parotta", "Chopped and spiced"], ["Ghee Roast Dosa", "Crisp and golden"], ["Chicken Kari Dosa", "Loaded with chicken masala"], ["Egg Masala Dosa", "Egg and onion masala"], ["Egg Podimas", "Spiced scrambled egg"], ["Special Masala Omelette", "Onion, chilli, herbs"]] },
+      { id: "veg", name: "Breads, Veg & Soups", seal: "V", tagline: "Fresh breads, vegetable dishes and warming soups", img: "assets/dishes/friedrice.jpg",
+        items: [["Butter / Garlic Naan", "Fresh from the tandoor", true], ["Tandoori Roti", "Whole wheat", true], ["Paneer Butter Masala", "Rich and creamy", true], ["Gobi 65", "Crisp cauliflower", true], ["Dal Tadka", "Tempered yellow lentils", true], ["Sweet Corn Soup", "Veg or chicken", true], ["Hot & Sour Soup", "Spicy and tangy", true]] }
     ]
   },
 
+  /* "Every occasion" cards */
   nights: [
-    { day: "Sunday", name: "Sunset Sessions", cat: "Live", desc: "Deep house as the sun drops into the sea. Spritz on tap from 5:45.", scene: "sunset", art: "cocktail:wine:#f97316" },
-    { day: "Wednesday", name: "Ladies Night", cat: "Midweek", desc: "Two cocktails on the house for every lady, all night long.", scene: "pink", art: "cocktail:coupe:#f9a8d4" },
-    { day: "Friday", name: "Neon Fridays", cat: "Party", desc: "UV lights, neon sours and a DJ who doesn't take requests.", scene: "neon", art: "cocktail:highball:#a855f7" },
-    { day: "Saturday", name: "Live Sets", cat: "Music", desc: "A band on the deck, dim sum till late, sea breeze included.", scene: "bar", art: "cocktail:rocks:#f59e0b" },
-    { day: "The Lounge", name: "Red Room", cat: "Lounge", desc: "Low lights, deep sofas and the whisky list after 9.", scene: "red", art: "cocktail:rocks:#b45309" },
-    { day: "Signature", name: "Sichuan Rita", cat: "Signature", desc: "Blood orange, chilli salt rim, a sprig of fire.", scene: "fire", art: "cocktail:coupe:#dc2626" },
-    { day: "Weekends", name: "Late Night", cat: "Weekends", desc: "Kitchen open till the last seating. Noodles taste better at 11.", scene: "warm", art: "dandan" }
+    { day: "Every day", name: "Family Dinners", cat: "Dine-in", desc: "Big tables, bigger platters. Bring the whole family; we'll keep the briyani coming.", img: "assets/dishes/restaurant.jpg" },
+    { day: "Party hall", name: "Birthdays", cat: "Events", desc: "Party halls for birthdays and get-togethers, with a menu planned around your guests.", img: "assets/dishes/bbqfeast-s.jpg" },
+    { day: "650+ events", name: "Outdoor Catering", cat: "Catering", desc: "Grill, briyani and mandi at your venue, for functions of every size.", img: "assets/dishes/slide-bucket.jpg" },
+    { day: "Weekends", name: "Mandi Night", cat: "Sharing", desc: "One big platter, one table, everyone digs in. Chicken or mutton.", img: "assets/dishes/slide-mandi.jpg" },
+    { day: "Anytime", name: "Takeaway", cat: "Delivery", desc: "Call ahead and pick up hot, or order for delivery to your door.", img: "assets/dishes/bucket-s.jpg" },
+    { day: "Seafood", name: "Fish Fridays", cat: "Grill", desc: "Whole grilled fish and prawn masala, fresh from the coast.", img: "assets/dishes/slide-fish.jpg" }
   ],
 
   booking: {
     daysAhead: 14,
     slotMinutes: 30,
+    slides: ["assets/dishes/restaurant.jpg", "assets/dishes/slide-mandi.jpg", "assets/dishes/slide-fish.jpg", "assets/dishes/slide-bucket.jpg"],
     zones: [
-      { id: "bar", name: "Bar counter", note: "Watch the shakers", scene: "bar", art: "cocktail:martini:#f0a020" },
-      { id: "terrace", name: "Terrace", note: "Open air, sea view", scene: "sunset", art: "tables" },
-      { id: "lounge", name: "Lounge", note: "Sofas, low light", scene: "red", art: "cocktail:rocks:#b45309" },
-      { id: "deck", name: "Sunset deck", note: "Best at 6 PM", scene: "sunset", art: "cocktail:wine:#f97316" }
+      { id: "family", name: "Family table", note: "4–8 guests", img: "assets/dishes/bucket-s.jpg", slide: 3 },
+      { id: "couple", name: "Table for two", note: "Quiet corner", img: "assets/dishes/grillchicken-s.jpg", slide: 0 },
+      { id: "group", name: "Large group", note: "10+ guests", img: "assets/dishes/bbqfeast-s.jpg", slide: 1 },
+      { id: "party", name: "Party hall", note: "Birthdays & events", img: "assets/dishes/restaurant.jpg", slide: 0 }
     ]
   }
 };

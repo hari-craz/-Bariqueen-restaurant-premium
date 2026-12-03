@@ -26,9 +26,11 @@
 
   /* ---------- image helpers ---------- */
   function dishArt(d, cls) {
-    if (d && d.img) return '<img class="' + (cls || "") + '" src="' + esc(d.imgSmall || d.img) + '"' + (d.imgSmall ? ' data-full="' + esc(d.img) + '"' : "") + ' alt="" decoding="async">';
+    if (d && d.img) return '<span class="dish-photo ' + (cls || "") + '"><img src="' + esc(d.imgSmall || d.img) + '"' + (d.imgSmall ? ' data-full="' + esc(d.img) + '"' : "") + ' alt="' + esc(d.name || "") + '" decoding="async"></span>';
     return Art.dish(d ? d.id : "xlb", cls);
   }
+  var hasPrice = function (n) { return typeof n === "number" && n > 0; };
+  var priceText = function (n) { return hasPrice(n) ? inr(n) : ""; };
   /* small image first, large one swapped in only after it has decoded */
   function upgradeImages(root) {
     $$("img[data-full]", root).forEach(function (img) {
@@ -42,7 +44,8 @@
   }
   function fillMediaArt(root) {
     $$(".media-art", root).forEach(function (el) {
-      var w = +el.getAttribute("data-w") || 1200, h = +el.getAttribute("data-h") || 700;
+      var w = +el.getAttribute("data-w") || 1200, h = +el.getAttribute("data-h") || 700, key = el.getAttribute("data-photo");
+      if (key && D.media.photos && D.media.photos[key]) { el.innerHTML = '<img class="media-photo" src="' + esc(D.media.photos[key]) + '" alt="" loading="lazy" decoding="async">'; return; }
       el.innerHTML = Art.scene(el.getAttribute("data-scene"), el.getAttribute("data-art"), { w: w, h: h, subjectScale: +el.getAttribute("data-scale") || 0.9, subjectY: h * (+el.getAttribute("data-y") || 0.82) });
     });
   }
@@ -99,7 +102,7 @@
      ========================================================================== */
   (function nav() {
     var links = $$("[data-nav]"), bar = $("#navProgress"), burger = $("#burger"), sheet = $("#sheet");
-    var map = { home: "home", table: "home", kitchen: "kitchen", dining: "kitchen", cocktails: "cocktails", offers: "cocktails", menu: "menu", stations: "kitchen", nights: "cocktails", book: null };
+    var map = { home: "home", table: "home", kitchen: "kitchen", dining: "kitchen", signatures: "signatures", offers: "signatures", menu: "menu", stations: "kitchen", nights: "nights", book: null };
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
@@ -166,8 +169,8 @@
       });
     }
     function splitName(name) {
-      var w = name.split(" "), n = w[w.length - 1].length < 5 && w.length > 2 ? 2 : 1;
-      return [w.slice(0, w.length - n).join(" "), w.slice(w.length - n).join(" ")];
+      var w = name.split(" "), k = Math.ceil(w.length / 2);
+      return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
     }
     function render() {
       var d = sig[cur], parts = splitName(d.name);
@@ -177,7 +180,8 @@
       $("#heroIdx").textContent = pad2(cur + 1);
       $("#heroCat").textContent = catLabel[d.cat] || "";
       $("#heroDesc").textContent = d.desc;
-      $("#heroPrice").textContent = inr(d.price);
+      $("#heroPrice").textContent = priceText(d.price);
+      $("#heroPrice").hidden = !hasPrice(d.price);
       $("#heroVeg").className = "vegmark" + (d.veg ? " veg" : "");
       plates.forEach(function (p, i) { p.classList.toggle("is-active", i === cur); p.classList.remove("is-open"); });
       dashes.forEach(function (b, i) { b.setAttribute("aria-selected", i === cur); });
@@ -258,7 +262,7 @@
         var q = order.get(d.id) || 0;
         return '<li class="dish-row" style="animation-delay:' + (i * 0.05) + 's"><div class="dish-thumb">' + dishArt(d) + (q ? '<span class="badge">' + q + "</span>" : "") + "</div>" +
           '<div><h3 class="dish-name">' + esc(d.name) + '<span class="dot' + (d.veg ? " veg" : "") + '" title="' + (d.veg ? "Vegetarian" : "Non-vegetarian") + '"></span></h3><p class="dish-desc">' + esc(d.desc) + "</p></div>" +
-          '<span class="dish-price">' + inr(d.price) + '</span><button class="add" type="button" data-add="' + d.id + '" aria-label="Add ' + esc(d.name) + ' to your table">+</button></li>';
+          '<span class="dish-price">' + priceText(d.price) + '</span><button class="add" type="button" data-add="' + d.id + '" aria-label="Add ' + esc(d.name) + ' to your table">+</button></li>';
       }).join("");
       upgradeImages(list);
     }
@@ -295,14 +299,15 @@
       else { order.set(id, q); var qty = $(".qty", el); qty.hidden = q < 2; qty.textContent = "×" + q; }
       placeDrops(); renderTicket(); renderList();
     }
-    function totals() { var n = 0, t = 0; order.forEach(function (q, id) { n += q; t += q * dishById[id].price; }); return { n: n, t: t }; }
+    function totals() { var n = 0, t = 0; order.forEach(function (q, id) { n += q; if (hasPrice(dishById[id].price)) t += q * dishById[id].price; }); return { n: n, t: t }; }
     function renderTicket() {
       var tt = totals();
       $("#ticketCount").textContent = "— " + tt.n + (tt.n === 1 ? " item" : " items");
-      $("#ticketTotal").textContent = inr(tt.t);
+      $("#ticketTotal").textContent = tt.t ? inr(tt.t) : tt.n ? "On call" : "—";
+      $("#ticketTotalLabel").textContent = tt.t ? "Total" : "Price";
       $("#ticketOrder").disabled = tt.n === 0;
       ticket.classList.toggle("is-empty", tt.n === 0);
-      var html = ""; order.forEach(function (q, id) { var d = dishById[id]; html += "<li><span>" + (q > 1 ? "<small>" + q + "×</small>" : "") + esc(d.name) + "</span><b>" + inr(q * d.price) + '</b><button class="minus" type="button" data-minus="' + id + '" aria-label="Remove one ' + esc(d.name) + '">−</button></li>'; });
+      var html = ""; order.forEach(function (q, id) { var d = dishById[id]; html += "<li><span>" + (q > 1 ? "<small>" + q + "×</small>" : "") + esc(d.name) + "</span><b>" + priceText(q * d.price) + '</b><button class="minus" type="button" data-minus="' + id + '" aria-label="Remove one ' + esc(d.name) + '">−</button></li>'; });
       $("#ticketLines").innerHTML = html || '<li class="ticket-empty">Nothing on the table yet.</li>';
       if (bookingApi) bookingApi.setPreorder(summary());
     }
@@ -315,7 +320,7 @@
       if (bookingApi) bookingApi.setPreorder(s);
       document.getElementById("book").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     });
-    $("[data-ghosts]").innerHTML = ["xlb", "duck", "mango"].map(function (id, k) { return '<span class="ghost g' + k + '">' + Art.dish(id) + "</span>"; }).join("");
+    $("[data-ghosts]").innerHTML = ["grillchicken", "biryani", "chicken65"].map(function (id, k) { return '<span class="ghost g' + k + '">' + dishArt(dishById[id]) + "</span>"; }).join("");
     renderList(); renderTicket();
   })();
 
@@ -397,8 +402,8 @@
     fillMediaArt($(".kitchen"));
     $("#combos").innerHTML = D.combos.map(function (c) {
       return '<article class="combo">' + '<div class="photo-wrap" style="position:relative">' + photo(c.scene, c.art, { w: 380, h: 300, subjectScale: 1.05, subjectY: 230 }, c.img).replace('class="photo"', 'class="photo" style="height:300px"') +
-        '<span class="pill tag">' + esc(c.tag) + '</span><span class="pill cat">' + esc(c.cat) + '</span><span class="pill rate">' + c.rating.toFixed(1) + " ★<i>" + esc(c.reviews) + "</i></span></div>" +
-        '<div class="combo-body"><h3>' + esc(c.name) + '</h3><p class="sub">' + esc(c.sub) + '</p><p class="combo-price"><s>' + inr(c.old) + "</s><b>" + inr(c.price) + '</b><span class="save">Save ' + inr(c.old - c.price) + "</span></p></div></article>";
+        '<span class="pill tag">' + esc(c.tag) + '</span><span class="pill cat">' + esc(c.cat) + "</span></div>" +
+        '<div class="combo-body"><h3>' + esc(c.name) + '</h3><p class="sub">' + esc(c.sub) + '</p><p class="combo-price">' + (hasPrice(c.price) ? "<b>" + inr(c.price) + "</b>" : "") + '<a class="call-link" href="tel:+' + D.info.phoneIntl + '">Call to order →</a></p></div></article>';
     }).join("");
   })();
 
@@ -409,7 +414,7 @@
     var host = $("#strips");
     host.innerHTML = D.strips.map(function (s, i) {
       return '<button type="button" class="strip' + (i === 1 ? " open" : "") + '" data-i="' + i + '" aria-label="' + esc(s.name) + '" aria-expanded="' + (i === 1) + '">' +
-        photo(s.scene, s.art, { w: 700, h: 600, subjectScale: s.art.indexOf("cocktail") === 0 ? 1.3 : 0.78, subjectY: 360 }, s.img) +
+        photo(s.scene, s.art, { w: 700, h: 600, subjectScale: 0.78, subjectY: 360 }, s.img) +
         '<span class="strip-label">' + esc(s.name) + '</span><span class="strip-title"><small>Barbequeen</small><b>' + esc(s.name) + "</b></span></button>";
     }).join("");
     var items = $$(".strip", host), lockY = null;
@@ -434,13 +439,11 @@
      5. COCKTAIL REEL + jelly ribbon + typing headline
      ========================================================================== */
   (function reel() {
-    var sec = $("#cocktails"), track = $("#reelTrack"), N = D.cocktails.length;
-    track.innerHTML = D.cocktails.map(function (c, i) {
-      return '<article class="cocktail">' + photo("x", "cocktail:" + c.glass + ":" + c.color, { w: 370, h: 460, subjectScale: 1.15 }, c.img).replace('class="photo"', 'class="photo" style="background:' + c.bg + '"') +
-        '<span class="num">' + pad2(i + 1) + '</span><p><span>' + esc(c.note) + "</span><b>" + inr(c.price) + "</b></p><h3>" + esc(c.name) + "</h3></article>";
+    var sec = $("#signatures"), track = $("#reelTrack"), N = D.reel.length;
+    track.innerHTML = D.reel.map(function (c, i) {
+      return '<article class="cocktail">' + photo("warm", "", {}, c.img) +
+        '<span class="num">' + pad2(i + 1) + '</span><p><span>' + esc(c.note) + "</span>" + (hasPrice(c.price) ? "<b>" + inr(c.price) + "</b>" : "") + "</p><h3>" + esc(c.name) + "</h3></article>";
     }).join("");
-    // cocktail photo backgrounds: tint the scene with each drink's colour
-    $$(".cocktail", track).forEach(function (card, i) { var r = $(".scene-svg > rect", card); if (r) r.setAttribute("fill", D.cocktails[i].bg); });
 
     var top = 0, span = 1, hold = 0, maxX = 0, x = 0, lastP = -1, lastIdx = -1;
     function measure() {
@@ -481,7 +484,7 @@
 
     /* jelly ribbon: text along a wavy path; the pointer pushes the band */
     var host = $("#ribbon"), NS = "http://www.w3.org/2000/svg";
-    var names = D.cocktails.map(function (c) { return c.name; }).concat(["Champagne Nights", "Sunset Sessions", "Neon Fridays"]);
+    var names = D.reel.map(function (c) { return c.name; }).concat(["Family Bucket", "Tandoori", "Kothu Parotta"]);
     host.innerHTML = '<svg aria-hidden="true"><defs><path id="ribPath"/></defs><use href="#ribPath" class="rib-band" stroke="#6e0a22" stroke-width="62" fill="none" stroke-linecap="round"/><use href="#ribPath" stroke="#8f0d2e" stroke-width="2" fill="none" transform="translate(0 -31)" opacity=".6"/><text dy="12"><textPath href="#ribPath" id="ribText"></textPath></text></svg>';
     var path = $("#ribPath", host), tp = $("#ribText", host), svg = $("svg", host);
     var unit = names.map(function (n) { return esc(n.toUpperCase()) + '<tspan fill="#ffc21a">  ◆  </tspan>'; }).join("");
@@ -523,10 +526,10 @@
   (function offers() {
     var sec = $("#offers"), track = $("#offerTrack"), dots = $("#offerDots"), N = D.offers.length, i = 0;
     track.innerHTML = D.offers.map(function (o, k) {
-      var art = o.art.indexOf("cocktail") === 0 ? '<div class="photo" style="border-radius:50%">' + Art.scene("bar", o.art, { w: 400, h: 400, subjectScale: 1.15 }) + "</div>" : (o.img ? '<img src="' + esc(o.img) + '" alt="">' : Art.dish(o.art));
+      var art = '<div class="photo" style="border-radius:50%"><img src="' + esc(o.img) + '" alt="" loading="lazy" decoding="async"></div>';
       return '<div class="offer" role="group" aria-roledescription="slide" aria-label="' + (k + 1) + " of " + N + '"' + (k ? ' aria-hidden="true"' : "") + '><div class="offer-copy">' +
         '<p class="offer-brand">Barbequeen<small>Chinese kitchen</small></p><p class="offer-kicker">' + esc(o.kicker) + '</p><h2 class="offer-title">' + esc(o.title) + '</h2><p class="offer-title2">' + esc(o.title2) + '</p><p class="offer-when">' + esc(o.when) + "</p>" +
-        '<div class="offer-row"><a class="btn btn-sun" href="#book">' + esc(o.cta) + '</a><p class="offer-side"><b>' + esc(o.side) + "</b><span>" + esc(o.sideNote) + "</span></p></div></div>" +
+        '<div class="offer-row"><a class="btn btn-sun" href="tel:+' + D.info.phoneIntl + '">' + esc(o.cta) + '</a><p class="offer-side"><b>' + esc(o.side) + "</b><span>" + esc(o.sideNote) + "</span></p></div></div>" +
         '<div class="offer-art">' + art + '</div><p class="offer-badge"><span>' + esc(o.badge[0]) + "</span><b>" + esc(o.badge[1]) + "</b><span>" + esc(o.badge[2]) + '</span></p><p class="offer-site">' + esc(D.info.website) + "</p></div>";
     }).join("");
     dots.innerHTML = D.offers.map(function (o, k) { return '<button type="button" role="tab" aria-label="Offer ' + (k + 1) + '" aria-selected="' + (k === 0) + '" data-k="' + k + '"></button>'; }).join("");
@@ -558,29 +561,26 @@
     var roman = ["I", "II", "III", "IV", "V", "VI", "VII"];
     var wave = '<svg class="ch-wave" viewBox="0 0 300 10" preserveAspectRatio="none"><path d="M0 6Q75 0 150 5T300 4" stroke="#b5123c" stroke-width="2" fill="none"/></svg>';
     function vm(veg) { return '<span class="vm' + (veg ? " veg" : "") + '" aria-label="' + (veg ? "Vegetarian" : "Non-vegetarian") + '"></span>'; }
-    function item(name, zh, note, price, veg) {
-      return '<li class="mi">' + vm(veg) + '<div><div class="mi-line"><span class="mi-name">' + esc(name) + (zh ? "<small>" + esc(zh) + "</small>" : "") + "</span><i></i>" + (price != null ? '<span class="mi-price">' + inr(price) + "</span>" : "") + '</div></div><span class="mi-note">' + esc(note) + "</span></li>";
+    function item(name, note, price, veg) {
+      return '<li class="mi">' + vm(veg) + '<div><div class="mi-line"><span class="mi-name">' + esc(name) + "</span><i></i>" + (hasPrice(price) ? '<span class="mi-price">' + inr(price) + "</span>" : "") + '</div></div><span class="mi-note">' + esc(note) + "</span></li>";
     }
+    function img(src) { return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">'; }
     function listPage(ch, idx, pageNo) {
-      var items = "";
-      if (ch.id === "bar") items = D.cocktails.slice(0, 6).map(function (c) { return item(c.name, "", c.note, c.price, true); }).join("") + B.teas.map(function (t) { return item(t.name, t.zh, t.note, t.price, true); }).join("");
-      else if (ch.id === "tasting") items = B.tasting.map(function (t, k) { return item(t.name, "", "Course " + (k + 1) + " · " + t.note, null, t.veg); }).join("");
-      else items = D.dishes.filter(function (d) { return d.chapter === ch.id; }).map(function (d) { return item(d.name, d.zh, d.note, d.price, d.veg); }).join("");
-      var dense = (items.match(/class="mi"/g) || []).length > 6;
-      return '<div class="page"><div class="ch-head"><span class="ch-zh">' + esc(ch.zh) + '</span><div><small>Chapter ' + roman[idx] + "</small><h4>" + esc(ch.name) + '</h4></div><span class="seal">' + esc(ch.seal) + "</span></div>" + wave +
+      var items = ch.items.map(function (it) { return item(it[0], it[1], it[3], !!it[2]); }).join("");
+      var dense = ch.items.length > 6;
+      return '<div class="page"><div class="ch-head" style="grid-template-columns:1fr auto"><div><small>Chapter ' + roman[idx] + "</small><h4>" + esc(ch.name) + '</h4></div><span class="seal">' + esc(ch.seal) + "</span></div>" + wave +
         '<p class="ch-tag">' + esc(ch.tagline) + '</p><ul class="menu-items"' + (dense ? ' style="gap:1.4cqw"' : "") + ">" + items + "</ul>" +
-        '<p class="legend">' + vm(true) + " Veg " + vm(false) + " Non-veg · ₹, taxes extra</p><span class=\"page-no\">" + pad2(pageNo) + "</span></div>";
+        '<p class="legend">' + vm(true) + " Veg " + vm(false) + " Non-veg · Prices at the counter or on call</p><span class=\"page-no\">" + pad2(pageNo) + "</span></div>";
     }
     function photoPage(ch, idx, pageNo) {
-      var feature = D.dishes.filter(function (d) { return d.chapter === ch.id && d.signature; })[0];
-      return '<div class="page"><div class="page-photo tall">' + Art.scene(ch.scene, ch.art, { w: 420, h: 360, subjectScale: 1.05, subjectY: 250 }) + '</div><span class="zh-big">' + esc(ch.zh) + "</span><h4>" + esc(ch.name) + "</h4>" +
-        '<p class="intro">' + (feature ? "<b>" + esc(feature.name) + ".</b> " + esc(feature.desc) : esc(ch.tagline)) + '</p><span class="page-no">' + pad2(pageNo) + "</span></div>";
+      return '<div class="page"><div class="page-photo tall">' + img(ch.img) + '</div><small class="ch-kicker">Chapter ' + roman[idx] + "</small><h4>" + esc(ch.name) + "</h4>" +
+        '<p class="intro">' + esc(ch.tagline) + '.</p><span class="page-no">' + pad2(pageNo) + "</span></div>";
     }
     function welcomePage() {
-      return '<div class="page welcome"><div class="page-photo">' + Art.scene("steam", "xlb", { w: 420, h: 200, subjectScale: 0.9, subjectY: 170 }) + '</div><span class="zh-big">镬气</span><h4>Welcome to <em>Barbequeen</em></h4><p class="intro">' + esc(B.welcome) + '</p><ol class="toc">' +
-        chs.map(function (c, k) { return "<li><span>" + esc(c.zh) + "</span><span>" + esc(c.name) + "</span><i></i><b>" + pad2(3 + k * 2) + "</b></li>"; }).join("") + '</ol><span class="page-no">02</span></div>';
+      return '<div class="page welcome"><div class="page-photo">' + img(D.media.photos.restaurant) + '</div><h4>Welcome to <em>Barbequeen</em></h4><p class="intro">' + esc(B.welcome) + '</p><ol class="toc">' +
+        chs.map(function (c, k) { return "<li><span>" + esc(c.seal) + "</span><span>" + esc(c.name) + "</span><i></i><b>" + pad2(3 + k * 2) + "</b></li>"; }).join("") + '</ol><span class="page-no">02</span></div>';
     }
-    var coverHTML = '<div class="cover-inner">' + Art.logo() + '<span class="zh">菜单</span><h3>Barbe<i>queen</i></h3><p>The menu</p><p class="hint-scroll">Scroll to open ↓</p></div>';
+    var coverHTML = '<div class="cover-inner">' + Art.logo() + '<h3>Barbe<i>queen</i></h3><p>The menu</p><p class="hint-scroll">Scroll to open ↓</p></div>';
     var leaves = [];
     leaves.push({ front: '<div class="face front cover">' + coverHTML + "</div>", back: '<div class="face back paper">' + welcomePage() + "</div>" });
     chs.forEach(function (c, k) {
@@ -677,7 +677,7 @@
   (function nights() {
     var track = $("#nightsTrack");
     function card(n, dup) {
-      return '<div class="night" role="button" tabindex="' + (dup ? -1 : 0) + '"' + (dup ? ' aria-hidden="true"' : "") + ' aria-expanded="false"><div class="night-inner"><div style="position:relative">' + photo(n.scene, n.art, { w: 420, h: 330, subjectScale: n.art.indexOf("cocktail") === 0 ? 1.1 : 1.05, subjectY: 260 }, n.img) +
+      return '<div class="night" role="button" tabindex="' + (dup ? -1 : 0) + '"' + (dup ? ' aria-hidden="true"' : "") + ' aria-expanded="false"><div class="night-inner"><div style="position:relative">' + photo("warm", "", {}, n.img) +
         '<span class="day">' + esc(n.day) + '</span></div><div class="night-bar"><h3>' + esc(n.name) + '</h3><span class="go" aria-hidden="true">↗</span></div>' +
         '<div class="night-details"><div><dl><div><dt>When</dt><dd>' + esc(n.day) + "</dd></div><div><dt>Vibe</dt><dd>" + esc(n.cat) + "</dd></div></dl><p style=\"padding:0 22px 22px\">" + esc(n.desc) + "</p></div></div></div></div>";
     }
@@ -702,8 +702,8 @@
      ========================================================================== */
   (function booking() {
     var BK = D.booking, st = { day: null, time: null, zone: null, guests: 2, pre: null }, days = [];
-    var slidesHost = $("#bvSlides"), scenes = [["bar", "cocktail:martini:#f0a020"], ["sunset", "tables"], ["red", "cocktail:rocks:#b45309"], ["warm", "duck"]];
-    slidesHost.innerHTML = scenes.map(function (s, k) { return '<div class="photo' + (k ? "" : " on") + '">' + Art.scene(s[0], s[1], { w: 600, h: 760, subjectScale: s[1].indexOf("cocktail") === 0 ? 1.2 : 1.1, subjectY: 560 }) + "</div>"; }).join("");
+    var slidesHost = $("#bvSlides");
+    slidesHost.innerHTML = BK.slides.map(function (s, k) { return '<div class="photo' + (k ? "" : " on") + '"><img src="' + esc(s) + '" alt="" loading="lazy" decoding="async"></div>'; }).join("");
     var slideEls = $$(".photo", slidesHost), si = 0, slideTimer = null;
     function showSlide(k) { si = (k + slideEls.length) % slideEls.length; slideEls.forEach(function (s, j) { s.classList.toggle("on", j === si); }); }
     function autoSlides(on) { clearInterval(slideTimer); if (on && !reduced) slideTimer = setInterval(function () { showSlide(si + 1); }, 5000); }
@@ -729,7 +729,7 @@
       $("#bkTimes").innerHTML = sl.map(function (s) { return '<button type="button" class="chip" data-m="' + s.m + '" aria-pressed="' + (st.time === s.m) + '"' + (s.ok ? "" : " disabled") + ">" + fmtTime(s.m) + "</button>"; }).join("") || '<span class="chip" aria-disabled="true">No times left</span>';
       var sel = $('#bkTimes [aria-pressed="true"]'); if (sel) sel.parentNode.scrollLeft = sel.offsetLeft - sel.parentNode.offsetLeft - 20;
     }
-    $("#bkZones").innerHTML = BK.zones.map(function (z) { return '<button type="button" class="zone" data-z="' + z.id + '" aria-pressed="false">' + photo(z.scene, z.art, { w: 260, h: 140, subjectScale: z.art.indexOf("cocktail") === 0 ? 0.75 : 0.9, subjectY: 120 }, z.img) + "<span>" + esc(z.name) + "<small>" + esc(z.note) + "</small></span></button>"; }).join("");
+    $("#bkZones").innerHTML = BK.zones.map(function (z) { return '<button type="button" class="zone" data-z="' + z.id + '" aria-pressed="false">' + photo("warm", "", {}, z.img) + "<span>" + esc(z.name) + "<small>" + esc(z.note) + "</small></span></button>"; }).join("");
     function flash(id, text) { var el = $(id); if (el.textContent === text) return; el.textContent = text; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     function zoneById(id) { for (var i = 0; i < BK.zones.length; i++) if (BK.zones[i].id === id) return BK.zones[i]; return null; }
     function sync() {
@@ -742,9 +742,9 @@
       flash("#ltGuests", String(st.guests));
       flash("#ltSeat", st.zone ? zoneById(st.zone).name : "—");
       $("#liveTicket").classList.remove("requested"); $("#ltStatus").textContent = "Your table";
-      var pre = st.pre, line = pre ? "Pre-order · " + inr(pre.total) + " · " + pre.items.join(", ") : "";
+      var pre = st.pre, tot = pre && pre.total ? " · " + inr(pre.total) : "", line = pre ? "Pre-order" + tot + " · " + pre.items.join(", ") : "";
       $("#bkPre").hidden = !pre; $("#ltPre").hidden = !pre;
-      if (pre) { $("#bkPre").innerHTML = "<b>Pre-order</b> · " + inr(pre.total) + " · " + esc(pre.items.join(", ")); $("#ltPre").textContent = line; }
+      if (pre) { $("#bkPre").innerHTML = "<b>Pre-order</b>" + tot + " · " + esc(pre.items.join(", ")); $("#ltPre").textContent = line; }
     }
     $("#bkDays").addEventListener("click", function (e) {
       var b = e.target.closest("[data-k]"); if (!b || b.disabled) return; st.day = +b.getAttribute("data-k");
@@ -754,7 +754,7 @@
     });
     $("#bkTimes").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (!b || b.disabled) return; st.time = +b.getAttribute("data-m"); sync(); });
     $("#bkZones").addEventListener("click", function (e) { var b = e.target.closest("[data-z]"); if (!b) return; pickZone(b.getAttribute("data-z")); });
-    function pickZone(id) { st.zone = id; var z = zoneById(id); for (var i = 0; i < scenes.length; i++) if (scenes[i][0] === z.scene) { showSlide(i); autoSlides(true); break; } sync(); }
+    function pickZone(id) { st.zone = id; var z = zoneById(id); if (z.slide != null) { showSlide(z.slide); autoSlides(true); } sync(); }
     $("#gMinus").addEventListener("click", function () { st.guests = Math.max(1, st.guests - 1); sync(); });
     $("#gPlus").addEventListener("click", function () { st.guests = Math.min(20, st.guests + 1); sync(); });
 
@@ -770,7 +770,7 @@
       if (err) return;
       var when = days[st.day].toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + " at " + fmtTime(st.time);
       var z = zoneById(st.zone).name;
-      var msg = "Hi Barbequeen, I'd like to book a table.\nName: " + name.value.trim() + "\nPhone: " + digits + "\nWhen: " + when + "\nGuests: " + st.guests + "\nSeat: " + z + (st.pre ? "\nPre-order (" + inr(st.pre.total) + "): " + st.pre.items.join(", ") : "");
+      var msg = "Hi Barbequeen, I'd like to book a table.\nName: " + name.value.trim() + "\nPhone: " + digits + "\nWhen: " + when + "\nGuests: " + st.guests + "\nSeat: " + z + (st.pre ? "\nPre-order" + (st.pre.total ? " (" + inr(st.pre.total) + ")" : "") + ": " + st.pre.items.join(", ") : "");
       $("#liveTicket").classList.add("requested"); $("#ltStatus").textContent = "Requested";
       var done = $("#bkDone"); done.hidden = false;
       done.innerHTML = "<b>Table requested</b> for " + st.guests + " on " + esc(when) + ", " + esc(z) + ". We'll call " + esc(digits) + " to confirm. Faster: <a href=\"https://wa.me/" + D.info.phoneIntl + "?text=" + encodeURIComponent(msg) + "\" target=\"_blank\" rel=\"noopener\">send it on WhatsApp →</a>";

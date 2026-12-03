@@ -234,6 +234,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .lazy-video { object-fit: cover; }
 .fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .photo { position: relative; overflow: hidden; background: #1a0905; }
+/* real dish photos, cropped to the plate in a circle */
+.dish-photo { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 14px 30px -10px rgba(40, 12, 4, .55), 0 0 0 3px rgba(255, 255, 255, .55); background: #e9dcc3; transition: transform .7s var(--ease); }
+.dish-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.32); transform-origin: 50% 55%; }
+.plate.is-active .dish-photo { transform: scale(1.1); }
+.plate.is-open .dish-photo { transform: scale(1.28); }
+.ghost .dish-photo { box-shadow: none; }
+.media-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo > img, .photo > .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .page-photo > .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
@@ -263,6 +270,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .combo-price { display: flex; align-items: center; gap: 10px; padding-top: 10px; }
 .combo-price s { color: #9a8a84; font-size: 14px; }
 .combo-price b { font-size: 26px; font-weight: 800; }
+.call-link { margin-left: auto; color: var(--crimson); font-stretch: 125%; font-weight: 800; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.call-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ch-kicker { font-stretch: 125%; font-weight: 800; font-size: 2.1cqw; letter-spacing: .3em; text-transform: uppercase; color: var(--orange); }
 .combo-price .save { margin-left: auto; padding: 5px 10px; border-radius: 8px; border: 1.5px solid #2f9a4a; color: #1f7a36; background: #eef9f0; font-size: 12px; font-weight: 800; }
 
 /* ==========================================================================
@@ -301,6 +311,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .cocktail:nth-child(odd) { --dy: 4vh; }
 .cocktail:nth-child(even) { --dy: -3vh; }
 .cocktail .photo { position: absolute; inset: 0; border-radius: 26px; box-shadow: 0 30px 50px -20px rgba(40, 0, 10, .55); }
+.cocktail .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 6, 2, .55), transparent 28%, transparent 55%, rgba(20, 6, 2, .7)); pointer-events: none; }
 .cocktail .num { position: absolute; z-index: 2; right: -6px; top: -64px; font-family: var(--f-poster); font-size: clamp(64px, 6vw, 96px); color: var(--orange); line-height: 1; text-shadow: 0 2px 0 rgba(0, 0, 0, .05); }
 .cocktail h3 { position: absolute; z-index: 2; left: 22px; right: 18px; bottom: 24px; font-family: var(--f-poster); font-weight: 400; font-size: clamp(36px, 3.4vw, 58px); line-height: .92; color: #fff; text-transform: uppercase; transform: rotate(-4deg) skewX(-4deg); text-shadow: 0 6px 24px rgba(0, 0, 0, .6); }
 .cocktail p { position: absolute; z-index: 2; left: 24px; right: 20px; top: 20px; color: #fbe7d8; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; text-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
@@ -562,14 +573,14 @@ legend { padding: 0; margin-bottom: 10px; font-stretch: 125%; font-weight: 800; 
 .modal-close { position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: #fbe4e9; color: var(--crimson); font-size: 26px; line-height: 1; }
 .venue-stage { width: 100%; height: clamp(300px, 46vh, 440px); perspective: 1100px; display: grid; place-items: center; cursor: grab; touch-action: none; border-radius: 22px; background: radial-gradient(circle at 50% 40%, #fff6ea, #f3e2cc); overflow: hidden; }
 .venue-floor { --rz: -20deg; position: relative; width: min(560px, 82%); aspect-ratio: 1.5; transform: rotateX(56deg) rotateZ(var(--rz)); transform-style: preserve-3d; transition: transform .2s; border-radius: 20px; background: linear-gradient(0deg, #e8d3a8 0 26%, transparent 26%), repeating-linear-gradient(90deg, #c99868 0 22px, #bb8a5a 22px 24px); box-shadow: 0 50px 60px -20px rgba(60, 20, 5, .5); }
-.venue-floor::before { content: "Sea"; position: absolute; left: 0; right: 0; bottom: -34%; height: 34%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #3aa3c9, #1d6f9b); color: #e8f7ff; display: grid; place-items: center; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; font-size: 14px; }
+.venue-floor::before { content: "Entrance"; position: absolute; left: 0; right: 0; bottom: -34%; height: 34%; border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #5a2a14, #3a1808); color: #f6dca0; display: grid; place-items: center; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; font-size: 14px; }
 .vzone { position: absolute; display: grid; place-items: center; text-align: center; border-radius: 12px; color: #fff; font-weight: 900; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; transform: translateZ(16px); transition: transform .3s var(--ease), box-shadow .3s, background .3s; box-shadow: 0 14px 0 -2px rgba(0, 0, 0, .25); }
 .vzone:hover { transform: translateZ(30px); }
 .vzone[aria-pressed="true"] { background: var(--sun) !important; color: var(--ink); transform: translateZ(40px); }
-.vzone.bar { left: 5%; top: 8%; width: 40%; height: 18%; background: #7a2a10; }
-.vzone.lounge { right: 5%; top: 8%; width: 36%; height: 40%; background: #8f0d2e; }
-.vzone.terrace { left: 5%; top: 34%; width: 50%; height: 34%; background: #b5123c; }
-.vzone.deck { left: 5%; right: 5%; bottom: 4%; height: 20%; background: #e0461f; }
+.vzone.couple { left: 5%; top: 8%; width: 40%; height: 18%; background: #7a2a10; }
+.vzone.party { right: 5%; top: 8%; width: 36%; height: 40%; background: #8f0d2e; }
+.vzone.family { left: 5%; top: 34%; width: 50%; height: 34%; background: #b5123c; }
+.vzone.group { left: 5%; right: 5%; bottom: 4%; height: 20%; background: #e0461f; }
 .venue-pick { font-weight: 700; }
 
 /* ==========================================================================
