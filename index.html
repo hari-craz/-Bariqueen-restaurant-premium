@@ -1,11 +1,279 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Barbequeen Restaurant</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#fff8ee;color:#2a0a0a}
-header{background:#9b1b30;color:#fff;padding:48px 20px;text-align:center}
-main{max-width:900px;margin:auto;padding:24px 20px}img{width:100%;border-radius:12px;margin:12px 0}
-a{color:#9b1b30}</style></head><body>
-<header><h1>Barbequeen Restaurant</h1><p>Open daily · closes 11 PM</p></header>
-<main><p>5/1C1, KPN Party Hall, Salem Main Rd, Thiruvalluvar Nagar, Krishnagiri, Devasamudiram, Tamil Nadu 635002</p>
-<p>Call: <a href="tel:+919360866880">093608 66880</a> · <a href="https://wa.me/919360866880">WhatsApp</a> · <a href="https://barbequeen.com">barbequeen.com</a></p>
-<img src="screenshots/01-hero-rotating-table.png" alt="hero rotating table" loading="lazy"><img src="screenshots/02-set-your-own-table.png" alt="set your own table" loading="lazy"><img src="screenshots/03-kitchen.png" alt="kitchen" loading="lazy"><img src="screenshots/04-dining-strips.png" alt="dining strips" loading="lazy"><img src="screenshots/05-cocktail-reel.png" alt="cocktail reel" loading="lazy"><img src="screenshots/06-offers.png" alt="offers" loading="lazy"><img src="screenshots/07-menu-book.png" alt="menu book" loading="lazy"><img src="screenshots/08-fire-and-steam.png" alt="fire and steam" loading="lazy"><img src="screenshots/09-every-night-has-a-mood.png" alt="every night has a mood" loading="lazy"></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barbequeen — Chinese Kitchen &amp; Cocktail Bar, Krishnagiri</title>
+<meta name="description" content="Barbequeen: a premium Chinese kitchen and cocktail bar on Salem Main Rd, Krishnagiri. Dim sum, wok, roast duck, cocktails and bar nights. Open daily until 11 PM. Book a table online.">
+<meta name="theme-color" content="#9b1030">
+<meta property="og:title" content="Barbequeen — Chinese Kitchen & Cocktail Bar">
+<meta property="og:description" content="Spin the table, open the menu book and book your seat. Open daily until 11 PM.">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23b5123c'/%3E%3Cpath d='M22 6C26 13 32 15 30 24C29 29 26 31 22 31C18 31 14 28 14 24C14 19 18 18 18 14C20 16 21 19 22 20C23 15 21 10 22 6Z' fill='%23ffc21a'/%3E%3Cpath d='M8 30H36Q34 39 22 39Q10 39 8 30Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wdth,wght@100..125,400..900&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Barbequeen Restaurant","servesCuisine":["Chinese","Cocktails"],"telephone":"+91 93608 66880","url":"https://barbequeen.com","priceRange":"₹₹₹",
+"address":{"@type":"PostalAddress","streetAddress":"5/1C1, KPN Party Hall, Salem Main Rd, Thiruvalluvar Nagar, Devasamudiram","addressLocality":"Krishnagiri","addressRegion":"Tamil Nadu","postalCode":"635002","addressCountry":"IN"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"23:00"}],"acceptsReservations":"True"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-bar">
+    <a class="brand" href="#home" aria-label="Barbequeen home"><span class="brand-mark" data-logo></span><span class="brand-word"><b>Barbe</b><i>queen</i></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#cocktails" data-nav="cocktails">Cocktails</a>
+      <a href="#menu" data-nav="menu">Menu</a>
+      <a href="#kitchen" data-nav="kitchen">Kitchen</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-ghost-light" data-open-3d>Book in 3D</button>
+      <a class="btn btn-sun btn-arrow" href="#book">Book a table<span class="arrow-dot" aria-hidden="true">→</span></a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+    <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="#home">Home</a><a href="#table">Set your table</a><a href="#cocktails">Cocktails</a><a href="#menu">Menu</a><a href="#kitchen">Kitchen</a><a href="#nights">Bar nights</a>
+    <a class="btn btn-sun" href="#book">Book a table</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. HERO: ROTATING TABLE ============ -->
+<section class="hero" id="home" aria-label="Signature dishes">
+  <div class="hero-copy">
+    <p class="eyebrow eyebrow-light"><span class="rule"></span><span class="zh">镬气</span><span>Chinese kitchen by the sea</span></p>
+    <p class="hero-count"><b id="heroIdx">01</b><span>/ 08</span><span class="rule short"></span><span class="sun" id="heroCat">To start</span></p>
+    <h1 class="hero-title" id="heroTitle"><span class="l1">Truffle Xiao</span><span class="l2">Long Bao</span></h1>
+    <p class="hero-desc" id="heroDesc"></p>
+    <div class="hero-buy">
+      <span class="vegmark" id="heroVeg" aria-hidden="true"></span>
+      <span class="hero-price" id="heroPrice">₹595</span>
+      <button class="btn btn-white" id="heroView">View the dish →</button>
+    </div>
+    <div class="hero-nav">
+      <button class="circ" id="heroPrev" aria-label="Previous dish">←</button>
+      <div class="hero-dashes" id="heroDashes" role="tablist" aria-label="Signature dishes"></div>
+      <button class="circ" id="heroNext" aria-label="Next dish">→</button>
+    </div>
+    <p class="hint"><span class="hint-ring"></span>Drag the table · tap the dish to see what's inside</p>
+  </div>
+  <div class="hero-stage">
+    <div class="table" id="heroTable">
+      <div class="table-rot" id="heroRot">
+        <div class="linen"></div>
+        <svg class="table-text" viewBox="-500 -500 1000 1000" aria-hidden="true">
+          <defs><path id="tt" d="M0 -300A300 300 0 1 1 -.1 -300"/></defs>
+          <circle r="380" fill="none" stroke="#b9a27e" stroke-opacity=".35" stroke-width="1.5"/>
+          <circle r="220" fill="none" stroke="#b9a27e" stroke-opacity=".3" stroke-width="1.5"/>
+          <text><textPath href="#tt" startOffset="0">FIRE &amp; SMOKE · THE SEA · DIM SUM · ROAST · FIRE &amp; SMOKE · THE SEA · DIM SUM · ROAST ·</textPath></text>
+        </svg>
+        <div class="ring" id="heroRing"></div>
+      </div>
+    </div>
+    <div class="fly" id="heroFly" aria-hidden="true"></div>
+    <p class="open-pill" id="openPill"><span class="dot"></span><span>Open daily</span></p>
+  </div>
+</section>
+
+<!-- ============ 2. SET YOUR OWN TABLE ============ -->
+<section class="set" id="table" aria-labelledby="setTitle">
+  <div class="set-grid">
+    <div class="set-table-wrap">
+      <div class="set-table" id="setTable"><div class="linen pink"></div><div class="set-drops" id="setDrops"></div><p class="set-empty" id="setEmpty">Tap <b>+</b> on any dish<br>to set it on your table</p></div>
+    </div>
+    <div class="set-list">
+      <p class="eyebrow"><span class="rule"></span>Pre-order with your booking</p>
+      <h2 class="display crimson" id="setTitle">Set your own table</h2>
+      <div class="tabs" id="setTabs" role="tablist" aria-label="Dish categories"></div>
+      <ul class="dish-list" id="setDishes"></ul>
+    </div>
+    <aside class="ticket" id="ticket" aria-label="Your table">
+      <div class="ticket-head"><p class="ticket-count" id="ticketCount">— 0 items</p><h3>Your table</h3><button class="link-btn" id="ticketClear">Clear table</button></div>
+      <ul class="ticket-lines" id="ticketLines"><li class="ticket-empty">Nothing on the table yet.</li></ul>
+      <div class="ticket-foot"><p><span>Total</span><b id="ticketTotal">₹0</b></p><button class="btn btn-sun btn-arrow wide" id="ticketOrder" disabled>Order with my booking<span class="arrow-dot" aria-hidden="true">→</span></button></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 3. KITCHEN ============ -->
+<section class="kitchen" id="kitchen" aria-labelledby="kitchenTitle">
+  <div class="kitchen-media" data-video="kitchen">
+    <div class="media-art" data-scene="fire" data-art="fire"></div>
+    <canvas class="fx" data-fx="fire" aria-hidden="true"></canvas>
+    <div class="kitchen-copy">
+      <p class="eyebrow eyebrow-light"><span class="rule"></span>The kitchen</p>
+      <h2 class="display light" id="kitchenTitle">Clean flavours, fierce fire, <em>honest</em> ingredients</h2>
+      <p>No clutter, no shortcuts. A seasoned wok, a hot flame, and ingredients that speak for themselves, cooked live on our line.</p>
+      <a class="btn btn-glass" href="#menu">See the menu →</a>
+      <p class="kitchen-meta"><b>01</b>Full flame · live from the line</p>
+    </div>
+  </div>
+  <div class="combos" id="combos"></div>
+</section>
+
+<!-- ============ 4. DINING STRIPS ============ -->
+<section class="dining" id="dining" aria-labelledby="diningTitle">
+  <header class="sec-head center">
+    <p class="eyebrow"><span class="rule"></span>Food &amp; drinks<span class="rule"></span></p>
+    <h2 class="display crimson" id="diningTitle">Dining at Barbequeen</h2>
+    <p class="lede">A concise kitchen menu: honest plates built around clean ingredients and careful fire.</p>
+  </header>
+  <div class="strips" id="strips"></div>
+</section>
+
+<!-- ============ 5. COCKTAIL REEL ============ -->
+<section class="reel" id="cocktails" aria-labelledby="reelTitle">
+  <div class="reel-pin">
+    <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+    <h2 class="reel-title" id="reelTitle"><span class="typed" id="typed">Wildly</span><span class="caret" aria-hidden="true"></span><br><span class="big">Delicious.</span></h2>
+    <div class="reel-track" id="reelTrack"></div>
+    <div class="reel-progress"><span>Scroll →</span><i><b id="reelBar"></b></i><span id="reelCount">01 / 08</span></div>
+  </div>
+</section>
+
+<!-- ============ 6. OFFERS ============ -->
+<section class="offers" id="offers" aria-roledescription="carousel" aria-label="Offers">
+  <div class="offer-card">
+    <div class="offer-viewport"><div class="offer-track" id="offerTrack"></div></div>
+    <button class="circ light offer-prev" id="offerPrev" aria-label="Previous offer">‹</button>
+    <button class="circ light offer-next" id="offerNext" aria-label="Next offer">›</button>
+  </div>
+  <div class="offer-dots" id="offerDots"></div>
+</section>
+
+<!-- ============ 7. MENU BOOK ============ -->
+<section class="book-sec" id="menu" aria-labelledby="bookTitle">
+  <div class="book-pin">
+    <div class="book-bg" aria-hidden="true">菜单</div>
+    <header class="sec-head center tight">
+      <p class="eyebrow"><span class="rule"></span>The menu<span class="rule"></span></p>
+      <h2 class="display crimson" id="bookTitle">Open the <span class="sun-text">book</span></h2>
+    </header>
+    <div class="book-stage" id="bookStage">
+      <div class="book" id="menuBook"></div>
+    </div>
+    <div class="book-chips">
+      <button class="circ crimson" id="bookPrev" aria-label="Previous spread">←</button>
+      <div class="chips" id="bookChips"></div>
+      <button class="circ crimson" id="bookNext" aria-label="Next spread">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FIRE & STEAM ============ -->
+<section class="fs" id="stations" aria-labelledby="fsTitle">
+  <div class="marquee-outline top" aria-hidden="true"><div><span>Fire &amp; Steam · Wok Hei · Dim Sum · </span><span>Fire &amp; Steam · Wok Hei · Dim Sum · </span></div></div>
+  <div class="fs-frame" id="fsFrame">
+    <div class="fs-layer fs-steam" data-video="steam">
+      <div class="media-art" data-scene="steam" data-art="xlb" data-w="800" data-h="450" data-scale="0.42" data-y="0.62"></div>
+      <canvas class="fx" data-fx="steam" aria-hidden="true"></canvas>
+      <div class="fs-label right"><b>03</b><strong>Steam</strong><span>Bamboo, slow &amp; soft</span></div>
+    </div>
+    <div class="fs-layer fs-fire" id="fsFire" data-video="fire">
+      <div class="media-art" data-scene="fire" data-art="fire" data-w="800" data-h="450"></div>
+      <canvas class="fx" data-fx="fire" aria-hidden="true"></canvas>
+      <div class="fs-label left"><b>02</b><strong>Fire</strong><span>Wok hei at 400°</span></div>
+    </div>
+    <div class="fs-handle" id="fsHandle" role="slider" tabindex="0" aria-label="Wipe between fire and steam" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>← →</span></div>
+    <div class="fs-copy">
+      <h2 id="fsTitle">Two stations.<br><em>One kitchen.</em></h2>
+      <p>Watch both stations fire up from your table.</p>
+      <a class="btn btn-sun" href="#book">Book a reservation →</a>
+    </div>
+    <div class="fs-card"><p class="sun">Tonight · from 6 PM</p><p><b>Pick your seat in 3D</b></p><button class="btn btn-white small" data-open-3d>Explore the venue →</button></div>
+  </div>
+  <div class="marquee-outline bottom" aria-hidden="true"><div><span>Flame made to order · </span><span>Flame made to order · </span></div></div>
+</section>
+
+<!-- ============ 9. EVERY NIGHT HAS A MOOD ============ -->
+<section class="nights" id="nights" aria-labelledby="nightsTitle">
+  <div class="nights-card">
+    <header class="nights-head"><p class="sun">At the bar this week</p><h2 id="nightsTitle">Every night has a mood.</h2></header>
+    <div class="nights-viewport" id="nightsViewport"><div class="nights-track" id="nightsTrack"></div></div>
+  </div>
+</section>
+
+<!-- ============ 10. BOOKING ============ -->
+<section class="booking" id="book" aria-labelledby="bookingTitle">
+  <div class="booking-card">
+    <div class="booking-visual" id="bookingVisual">
+      <div class="bv-slides" id="bvSlides"></div>
+      <div class="bv-cover-title"><p class="sun">Reservations</p><h2 class="display light">Book a table.</h2></div>
+      <div class="live-ticket" id="liveTicket">
+        <p class="lt-head"><span>Barbequeen</span><span id="ltStatus">Your table</span></p>
+        <dl>
+          <div><dt>Date</dt><dd id="ltDate">—</dd></div>
+          <div><dt>Time</dt><dd id="ltTime">—</dd></div>
+          <div><dt>Guests</dt><dd id="ltGuests">2</dd></div>
+          <div><dt>Seat</dt><dd id="ltSeat">—</dd></div>
+        </dl>
+        <p class="lt-pre" id="ltPre" hidden></p>
+        <span class="stamp" id="ltStamp" aria-hidden="true">Requested</span>
+      </div>
+    </div>
+    <form class="booking-form" id="bookingForm" novalidate>
+      <h2 class="display crimson desk-only" id="bookingTitle">Book a table.</h2>
+      <fieldset><legend>Date</legend><div class="chips-row scroll-x" id="bkDays"></div></fieldset>
+      <fieldset><legend>Time</legend><div class="chips-row scroll-x" id="bkTimes"></div></fieldset>
+      <fieldset><legend>Seat</legend><div class="zones" id="bkZones"></div></fieldset>
+      <div class="bk-row">
+        <fieldset class="stepper-wrap"><legend>Guests</legend>
+          <div class="stepper"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><output id="gCount" aria-live="polite">2</output><button type="button" id="gPlus" aria-label="More guests">+</button></div>
+        </fieldset>
+        <label class="field"><span>Name</span><input id="bkName" name="name" autocomplete="name" required placeholder="Your name"></label>
+        <label class="field"><span>Phone</span><input id="bkPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+      </div>
+      <p class="preorder" id="bkPre" hidden></p>
+      <p class="form-error" id="bkError" role="alert"></p>
+      <div class="bk-actions">
+        <button class="btn btn-crimson btn-arrow" type="submit">Request my table<span class="arrow-dot" aria-hidden="true">→</span></button>
+        <button class="btn btn-outline" type="button" data-open-3d>Book in 3D view</button>
+      </div>
+      <p class="bk-done" id="bkDone" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-big" aria-hidden="true">Barbequeen</div>
+  <div class="footer-grid">
+    <div><span class="brand-word light"><b>Barbe</b><i>queen</i></span><p>Chinese kitchen &amp; cocktail bar.<br>Fire, steam and the sea.</p></div>
+    <div><h3>Find us</h3><p id="ftAddress"></p><a id="ftMap" target="_blank" rel="noopener">Open in Maps →</a></div>
+    <div><h3>Hours</h3><p id="ftHours"></p></div>
+    <div><h3>Talk to us</h3><p><a id="ftPhone"></a><br><a id="ftWa" target="_blank" rel="noopener">WhatsApp</a></p></div>
+  </div>
+  <p class="footer-legal">© <span id="ftYear"></span> Barbequeen Restaurant · barbequeen.com</p>
+</footer>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- ============ 3D VENUE PICKER ============ -->
+<div class="modal" id="venue" role="dialog" aria-modal="true" aria-labelledby="venueTitle" hidden>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <p class="eyebrow"><span class="rule"></span>Tonight · from 6 PM</p>
+    <h2 class="display crimson" id="venueTitle">Pick your seat in 3D</h2>
+    <p class="lede">Drag to turn the venue. Tap a zone to choose it.</p>
+    <div class="venue-stage" id="venueStage"><div class="venue-floor" id="venueFloor"></div></div>
+    <p class="venue-pick" id="venuePick">No zone chosen yet.</p>
+    <button class="btn btn-crimson" id="venueGo" disabled>Continue booking →</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
