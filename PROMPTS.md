@@ -8,7 +8,7 @@ The image prompts for the food photos are at the end.
 
 ## 0. Brief (first message)
 
-> Build a one-page website for "The Wok – Chinese kitchen by the sea", a premium Chinese restaurant with a cocktail bar on the beach. Colours: deep crimson, sun yellow, cream, white. Fonts: a wide heavy sans for headings (Archivo Expanded), a condensed poster font for dish and cocktail names (Anton). Plain HTML, CSS and JS only, no framework. Everything has to look very realistic and premium, load fast, and work perfectly on phones. Keep all content (dishes, prices, nights, hours) in one data file so I can edit it.
+> Build a one-page website for "Bariqueen", a premium Chinese restaurant with a cocktail bar on the beach. Colours: deep crimson, sun yellow, cream, white. Fonts: a wide heavy sans for headings (Archivo Expanded), a condensed poster font for dish and cocktail names (Anton). Plain HTML, CSS and JS only, no framework. Everything has to look very realistic and premium, load fast, and work perfectly on phones. Keep all content (dishes, prices, nights, hours) in one data file so I can edit it.
 
 ## 1. Hero: rotating table
 
@@ -26,9 +26,9 @@ Follow-ups:
 
 > Kitchen section: full-width looping video of the wok station, dark overlay, headline "Clean flavours, fierce fire, honest ingredients", a "See the menu" button. Under it, 4 combo cards with photo, tag (Chef's pick, Signature, Date night, Group), rating, old price crossed out and the saving.
 
-## 4. Dining at The Wok
+## 4. Dining at Bariqueen
 
-> "Dining at The Wok": a row of tall photo strips (roast duck, dim sum, wok station, hand-pulled noodles, oolong service, Sichuan pantry, dumpling bar, the bar, long tables). One is open wide with its name; the others are thin with vertical labels. Hover opens on laptop. On mobile stack them vertically.
+> "Dining at Bariqueen": a row of tall photo strips (roast duck, dim sum, wok station, hand-pulled noodles, oolong service, Sichuan pantry, dumpling bar, the bar, long tables). One is open wide with its name; the others are thin with vertical labels. Hover opens on laptop. On mobile stack them vertically.
 
 Follow-up:
 > On mobile, when I tap a strip it should open that one, but it jumps back to another one.
@@ -83,7 +83,7 @@ Follow-up:
 
 All 10 images were made **in one chat** so the light, plates and colour match. Each is placed separately in code.
 
-> I'm building a premium Chinese restaurant website ("The Wok – Chinese Kitchen"). It has an interactive section showing a round dinner table from directly above: 8 dishes sit in a ring on a cream linen tablecloth, the table rotates to each dish, and when a dish is opened, small loose ingredients appear around it. I place every image separately in code, so I need 10 SEPARATE images, one after another, all in exactly the same style. Make image 1 now, then continue with the next each time I say "next".
+> I'm building a premium Chinese restaurant website ("Bariqueen"). It has an interactive section showing a round dinner table from directly above: 8 dishes sit in a ring on a cream linen tablecloth, the table rotates to each dish, and when a dish is opened, small loose ingredients appear around it. I place every image separately in code, so I need 10 SEPARATE images, one after another, all in exactly the same style. Make image 1 now, then continue with the next each time I say "next".
 >
 > **Rules for every image**
 > - Camera exactly straight down from above (90° top-down flat lay). No perspective, no tilt, no angle.
