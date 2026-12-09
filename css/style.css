@@ -543,6 +543,7 @@ legend { padding: 0; margin-bottom: 10px; font-stretch: 125%; font-weight: 800; 
 .field input { height: 52px; border-radius: 14px; border: 1.5px solid #ecdcdf; padding: 0 16px; font-size: 16px; width: 100%; background: #fff; }
 .field input:focus { outline: none; border-color: var(--crimson); box-shadow: 0 0 0 4px #fbe4e9; }
 .field input[aria-invalid="true"] { border-color: #d9472b; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .preorder { padding: 14px 16px; border-radius: 14px; background: #fff7e0; border: 1.5px dashed #f2c94c; font-size: 14px; font-weight: 600; }
 .preorder b { color: var(--crimson); }
 .form-error { color: #c0283a; font-weight: 700; font-size: 14px; min-height: 0; }

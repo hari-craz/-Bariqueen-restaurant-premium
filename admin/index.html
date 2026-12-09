@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Barbequeen · Staff</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<!-- Login -->
+<main class="login" id="login" hidden>
+  <form class="card login-card" id="loginForm">
+    <p class="brand"><b>Barbe</b><i>queen</i> <span>Staff</span></p>
+    <h1>Sign in</h1>
+    <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+    <p class="error" id="loginError" role="alert"></p>
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+</main>
+
+<!-- App -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <p class="brand"><b>Barbe</b><i>queen</i> <span>Staff</span></p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="bookings">Bookings</button>
+      <button role="tab" aria-selected="false" data-tab="menu">Menu &amp; prices</button>
+    </nav>
+    <div class="top-right"><a href="/" target="_blank" rel="noopener">View site ↗</a><button class="btn ghost" id="logout">Sign out</button></div>
+  </header>
+
+  <!-- Bookings -->
+  <section class="panel" id="tab-bookings">
+    <div class="panel-head">
+      <h1>Bookings</h1>
+      <div class="filters" id="views">
+        <button data-view="today">Today</button>
+        <button data-view="upcoming" class="on">Upcoming</button>
+        <button data-view="new">New</button>
+        <button data-view="confirmed">Confirmed</button>
+        <button data-view="cancelled">Cancelled</button>
+        <button data-view="all">All</button>
+      </div>
+      <button class="btn ghost" id="refresh">Refresh</button>
+    </div>
+    <p class="summary" id="summary"></p>
+    <div class="table-wrap">
+      <table class="bookings">
+        <thead><tr><th>When</th><th>Guest</th><th>Guests</th><th>Seat</th><th>Pre-order</th><th>Status</th><th>Note</th></tr></thead>
+        <tbody id="bookingRows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="bookingsEmpty" hidden>No bookings here yet.</p>
+  </section>
+
+  <!-- Menu -->
+  <section class="panel" id="tab-menu" hidden>
+    <div class="panel-head">
+      <h1>Menu &amp; prices</h1>
+      <p class="hint">Changes show on the website straight away. Leave a price empty to hide it. Signature 1–8 puts a dish on the rotating table.</p>
+      <button class="btn primary" id="addDish">+ Add dish</button>
+    </div>
+    <div class="dishes" id="dishes"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>

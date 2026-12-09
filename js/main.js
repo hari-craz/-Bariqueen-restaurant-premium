@@ -771,9 +771,28 @@
       var when = days[st.day].toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) + " at " + fmtTime(st.time);
       var z = zoneById(st.zone).name;
       var msg = "Hi Barbequeen, I'd like to book a table.\nName: " + name.value.trim() + "\nPhone: " + digits + "\nWhen: " + when + "\nGuests: " + st.guests + "\nSeat: " + z + (st.pre ? "\nPre-order" + (st.pre.total ? " (" + inr(st.pre.total) + ")" : "") + ": " + st.pre.items.join(", ") : "");
-      $("#liveTicket").classList.add("requested"); $("#ltStatus").textContent = "Requested";
-      var done = $("#bkDone"); done.hidden = false;
-      done.innerHTML = "<b>Table requested</b> for " + st.guests + " on " + esc(when) + ", " + esc(z) + ". We'll call " + esc(digits) + " to confirm. Faster: <a href=\"https://wa.me/" + D.info.phoneIntl + "?text=" + encodeURIComponent(msg) + "\" target=\"_blank\" rel=\"noopener\">send it on WhatsApp →</a>";
+      var d0 = days[st.day], wa = "https://wa.me/" + D.info.phoneIntl + "?text=" + encodeURIComponent(msg);
+      var payload = {
+        name: name.value.trim(), phone: digits, guests: st.guests, zone: st.zone,
+        date: d0.getFullYear() + "-" + pad2(d0.getMonth() + 1) + "-" + pad2(d0.getDate()),
+        time: pad2(Math.floor(st.time / 60)) + ":" + pad2(st.time % 60),
+        preorder: st.pre ? st.pre.items : null,
+        website: $("#bkWebsite") ? $("#bkWebsite").value : ""
+      };
+      var submit = $('#bookingForm [type="submit"]'); submit.disabled = true;
+      var done = $("#bkDone");
+      function finish(html) { $("#liveTicket").classList.add("requested"); $("#ltStatus").textContent = "Requested"; done.hidden = false; done.innerHTML = html; submit.disabled = false; }
+      fetch("api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.ok) return finish("<b>Booking #" + esc(res.j.id) + " received</b> for " + st.guests + " on " + esc(when) + ", " + esc(z) + ". We'll call " + esc(digits) + " to confirm. Questions? <a href=\"" + wa + "\" target=\"_blank\" rel=\"noopener\">WhatsApp us →</a>");
+          if (res.status === 400 || res.status === 429) { submit.disabled = false; $("#bkError").textContent = res.j.error || "Please check the form."; return; }
+          throw new Error("server");
+        })
+        .catch(function () {
+          // No booking server (e.g. a static preview): fall back to WhatsApp.
+          finish("<b>Almost done.</b> We couldn't save your booking online. <a href=\"" + wa + "\" target=\"_blank\" rel=\"noopener\">Send it on WhatsApp →</a> or call <a href=\"tel:+" + D.info.phoneIntl + "\">" + esc(D.info.phone) + "</a>.");
+        });
     });
 
     bookingApi = {

@@ -1,0 +1,22 @@
+# Run on the VPS:   cp .env.example .env   (fill it in)   then   docker compose up -d --build
+# Put a reverse proxy with HTTPS in front (Nginx Proxy Manager, Caddy or Traefik) pointing at port 3000.
+services:
+  barbequeen:
+    build: .
+    image: barbequeen:latest
+    container_name: barbequeen
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes:
+      - barbequeen-data:/data   # SQLite database + uploaded photos. Back this up.
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  barbequeen-data:

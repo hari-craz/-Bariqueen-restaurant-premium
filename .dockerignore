@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.env
+data
+**/node_modules
+assets/menu
+screenshots
+*.md
+server/test

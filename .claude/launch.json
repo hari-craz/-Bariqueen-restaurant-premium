@@ -6,6 +6,18 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "5178", "--bind", "127.0.0.1"],
       "port": 5178
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server/server.js"],
+      "port": 3001,
+      "env": {
+        "PORT": "3001",
+        "DATA_DIR": "data-dev",
+        "ADMIN_PASSWORD": "local-dev-password",
+        "SESSION_SECRET": "local-dev-session-secret-0123456789abcdef"
+      }
     }
   ]
 }
